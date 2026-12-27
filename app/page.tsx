@@ -1,8 +1,7 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { Command } from "./command";
 const repo = "https://github.com/MuneerAhmed03/porth";
-const npm = "https://www.npmjs.com/package/";
-const build = "npx porth-cli build";
+const install = "npm install porth@npm:porth-core";
 function Brand() {
   return (
     <a className="brand" href="#top">
@@ -27,13 +26,13 @@ export default function Home() {
       <main>
         <section className="hero">
           <div>
-            <span className="label">Fig. 01　 /　 v0.1.0</span>
+            <span className="label">Fig. 01　 /　 v0.1.1</span>
             <h1>Vite → APK</h1>
             <p>
               Build a signed Android APK from your Vite app. Porth runs your UI
               in a WebView.
             </p>
-            <Command value={build} />
+            <Command value={install} />
             <a className="start" href="#setup">
               Set up Node.js and Docker <ArrowUpRight />
             </a>
@@ -57,19 +56,28 @@ export default function Home() {
             <h2>Build your first APK</h2>
           </div>
           <div>
-            <h3>Prepare your Vite project</h3>
+            <h3>Install Porth</h3>
             <p>
-              Use Node.js 18 or newer with npm and start Docker. Your Vite build
-              should output to <code>dist/</code>. On Apple Silicon, enable
-              support for Linux AMD64 containers.
+              From the folder containing your Vite app’s{" "}
+              <code>package.json</code>, install{" "}
+              <a href="https://www.npmjs.com/package/porth-core">
+                porth-core <ArrowUpRight />
+              </a>{" "}
+              under the name <code>porth</code>. Version 0.1.1 includes both the
+              runtime and the CLI.
             </p>
-            <h3>Run the build</h3>
+            <Command value={install} />
             <p>
-              Open a terminal in the folder containing your app’s{" "}
-              <code>package.json</code>. Run the published CLI directly with
-              npx.
+              Already using <code>porth-core</code>? Upgrade to 0.1.1 or later
+              without the alias to keep your existing imports.
             </p>
-            <Command value={build} />
+            <h3>Build with Docker</h3>
+            <p>
+              Start Docker and make sure your Vite build writes to{" "}
+              <code>dist/</code>. On Apple Silicon, enable support for Linux
+              AMD64 containers.
+            </p>
+            <Command value="npx porth build" />
             <p>
               Porth builds your web app, pulls the Android builder image from
               GitHub Container Registry and signs the APK. The first build can
@@ -91,30 +99,53 @@ export default function Home() {
         <section id="docs" className="guide">
           <div>
             <span className="label">02 / Docs</span>
-            <h2>Packages</h2>
+            <h2>Development and data</h2>
           </div>
           <div>
-            <h3>
-              <a href={npm + "porth-cli"}>
-                porth-cli <ArrowUpRight />
-              </a>
-            </h3>
+            <h3>Test on your phone</h3>
             <p>
-              To keep the CLI in your project, install it as a development
-              dependency. You can then run <code>npx porth build</code> or check
-              your environment with <code>npx porth doctor</code>.
+              Connect your phone and computer to the same trusted network. Start
+              Vite and leave it running.
             </p>
-            <Command value="npm install -D porth-cli" />
-            <h3>
-              <a href={npm + "porth-core"}>
-                porth-core <ArrowUpRight />
-              </a>
-            </h3>
+            <Command value="npx porth dev" />
             <p>
-              Optional for APK builds. Add this library if your app needs local
-              storage or SQLite in the browser and on Android.
+              With Docker running, open another terminal in your project and
+              build a development APK.
             </p>
-            <Command value="npm install porth-core" />
+            <Command value="npx porth dev-build" />
+            <p>
+              Install <code>dist/app-dev.apk</code> on your phone. It loads the
+              app from your development server so you can see changes as you
+              edit.
+            </p>
+            <h3>Save data offline</h3>
+            <p>
+              Import runtime APIs from <code>porth</code>. For example, use{" "}
+              <code>Storage</code> for the last book you opened and{" "}
+              <code>DB</code> for a SQLite reading journal.
+            </p>
+            <pre>
+              <code>{"import { Storage, DB } from 'porth'"}</code>
+            </pre>
+            <h3>Use Drizzle for structured data</h3>
+            <p>
+              For a journal with books and reading sessions, we recommend
+              Drizzle. Install the ORM separately and add Drizzle Kit as a
+              development dependency for migrations.
+            </p>
+            <Command value="npm install drizzle-orm" />
+            <Command value="npm install -D drizzle-kit" />
+            <p>Import the adapter from Porth’s Drizzle entry point.</p>
+            <pre>
+              <code>
+                {"import { createPorthDrizzle } from 'porth/drizzle'"}
+              </code>
+            </pre>
+            <p>
+              After generating migrations with Drizzle Kit, bundle them for the
+              browser and Android.
+            </p>
+            <Command value="npx porth drizzle bundle" />
           </div>
         </section>
       </main>

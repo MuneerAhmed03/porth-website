@@ -262,3 +262,35 @@ footer {
     scroll-behavior: auto;
   }
 }
+.guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.65;
+  border-left: 2px solid;
+  padding-left: 1em;
+}
+.guide p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .cmd {
+    padding-left: 10px;
+    gap: 4px;
+    font-size: clamp(12px, 3.45vw, 14px);
+  }
+  .cmd button {
+    padding: 0 12px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 395px) {
+  .cmd code:before {
+    content: none;
+  }
+  .guide .cmd {
+    font-size: clamp(12px, 3.45vw, 14px);
+  }
+}
