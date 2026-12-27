@@ -1,70 +1,14 @@
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Wifi,
-  BatteryFull,
-  Signal,
-  ArrowUp,
-  BookOpen,
-} from "lucide-react";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { Command } from "./command";
 const repo = "https://github.com/MuneerAhmed03/porth";
-const build = "npx porth build --no-pull";
+const npm = "https://www.npmjs.com/package/";
+const build = "npx porth-cli build";
 function Brand() {
   return (
     <a className="brand" href="#top">
-      <i className="logo" />
+      <img src="/icon.svg" alt="" width="32" height="32" />
       Porth
     </a>
-  );
-}
-function Diagram() {
-  return (
-    <figure aria-label="Porth packages the same Vite landscape app into an Android APK">
-      <div className="device web">
-        <div className="browser">
-          <div className="bar">
-            <b />
-            <b />
-            <b />
-            <small>localhost:5173</small>
-          </div>
-          <div className="scene" />
-        </div>
-        <span className="caption">
-          <img src="/vite.svg" alt="" />
-          Vite app
-        </span>
-      </div>
-      <div className="link" />
-      <div className="hub">
-        <i className="logo" />
-      </div>
-      <div className="link" />
-      <div className="device android">
-        <div className="phone">
-          <div className="scene">
-            <div className="status">
-              9:41
-              <Wifi />
-              <Signal />
-              <BatteryFull />
-            </div>
-          </div>
-        </div>
-        <span className="caption">
-          <svg viewBox="0 0 24 16" aria-hidden="true">
-            <path
-              fill="#37bf78"
-              d="M0 15a12 12 0 0 1 5.6-9.7L3.4 1.5Q3 .4 4.3.9l2.4 3.9a12 12 0 0 1 10.6 0L19.7.9q1.3-.5.9.6l-2.2 3.8A12 12 0 0 1 24 15Z"
-            />
-            <circle cx="6.5" cy="10.5" r="1.2" fill="white" />
-            <circle cx="17.5" cy="10.5" r="1.2" fill="white" />
-          </svg>
-          Android APK
-        </span>
-      </div>
-    </figure>
   );
 }
 export default function Home() {
@@ -73,75 +17,105 @@ export default function Home() {
       <header id="top">
         <Brand />
         <nav>
-          <a href="#setup">Quickstart</a>
-          <a href={repo + "/tree/main/porth-cli#readme"}>
-            Docs <ArrowUpRight />
-          </a>
-          <a className="git" href={repo}>
-            <img src="/github.svg" alt="" />
-            GitHub
+          <a href="#setup">01 Setup</a>
+          <a href="#docs">02 Docs</a>
+          <a href={repo}>
+            GitHub <ArrowUpRight />
           </a>
         </nav>
       </header>
       <main>
         <section className="hero">
-          <span className="badge">Pre-alpha</span>
-          <h1>
-            Your Vite app, <span>on Android.</span>
-          </h1>
-          <p>
-            Build a signed APK from your existing Vite project. <br />
-            Porth packages your web UI in an Android WebView.
-          </p>
-          <div className="actions">
+          <div>
+            <span className="label">Fig. 01　 /　 v0.1.0</span>
+            <h1>Vite → APK</h1>
+            <p>
+              Build a signed Android APK from your Vite app. Porth runs your UI
+              in a WebView.
+            </p>
             <Command value={build} />
             <a className="start" href="#setup">
-              Get started <ArrowDown />
+              Set up Node.js and Docker <ArrowUpRight />
             </a>
           </div>
-          <a className="note" href="#setup">
-            Requires local CLI and Docker setup
-          </a>
-          <Diagram />
+          <img
+            className="diagram"
+            src="/blueprint.svg"
+            width="355"
+            height="374"
+            alt="Porth packages a Vite reading log into an Android APK. The same reading history appears in the browser and on the phone."
+          />
         </section>
-        <section id="setup">
-          <h2>Build your first APK</h2>
-          <p>
-            Start in your Vite project with Node.js 18+, Git and Docker running.
-            The npm release is still a placeholder, so install the CLI from
-            source.
-          </p>
-          <h3>1. Install the CLI</h3>
-          <p>
-            Clone Porth beside your project and add the local CLI as a
-            development dependency.
-          </p>
-          <Command
-            value={
-              "git clone --recurse-submodules " +
-              repo +
-              ".git ../porth\n(cd ../porth && npm ci && npm run build --workspace=porth-cli)\nnpm install -D ../porth/porth-cli"
-            }
-          />
-          <h3>2. Build the Android image</h3>
-          <p>
-            Run this once to prepare the local builder. Docker needs linux/amd64
-            support, including emulation on Apple Silicon.
-          </p>
-          <Command
-            value={
-              "docker build --platform linux/amd64 -f ../porth/porth-shell/builder/Dockerfile --build-arg ANDROID_CMDLINE_TOOLS_SHA256=2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258 -t ghcr.io/muneerahmed03/porth-builder:0.2.0 ../porth/porth-shell"
-            }
-          />
-          <h3>3. Package your app</h3>
-          <Command value={build} />
-          <p>
-            Transfer <code>dist/app.apk</code> to your Android device and open
-            it to install. Keep the signing key for future updates.
-          </p>
-          <a className="docs" href={repo + "/tree/main/porth-cli#readme"}>
-            <BookOpen /> Read the CLI docs <ArrowUpRight />
-          </a>
+        <div className="flow">
+          <span>01　Vite project</span>
+          <span>02　WebView</span>
+          <span>03　dist/app.apk</span>
+        </div>
+        <section id="setup" className="guide">
+          <div>
+            <span className="label">01 / Setup</span>
+            <h2>Build your first APK</h2>
+          </div>
+          <div>
+            <h3>Prepare your Vite project</h3>
+            <p>
+              Use Node.js 18 or newer with npm and start Docker. Your Vite build
+              should output to <code>dist/</code>. On Apple Silicon, enable
+              support for Linux AMD64 containers.
+            </p>
+            <h3>Run the build</h3>
+            <p>
+              Open a terminal in the folder containing your app’s{" "}
+              <code>package.json</code>. Run the published CLI directly with
+              npx.
+            </p>
+            <Command value={build} />
+            <p>
+              Porth builds your web app, pulls the Android builder image from
+              GitHub Container Registry and signs the APK. The first build can
+              take several minutes.
+            </p>
+            <h3>Install on Android</h3>
+            <p>
+              Copy <code>dist/app.apk</code> to your phone and open it to
+              install. If you use Android Debug Bridge, connect your device and
+              run
+            </p>
+            <Command value="adb install ./dist/app.apk" />
+            <p>
+              Keep a private backup of your signing key and password. You’ll
+              need them to update the installed app.
+            </p>
+          </div>
+        </section>
+        <section id="docs" className="guide">
+          <div>
+            <span className="label">02 / Docs</span>
+            <h2>Packages</h2>
+          </div>
+          <div>
+            <h3>
+              <a href={npm + "porth-cli"}>
+                porth-cli <ArrowUpRight />
+              </a>
+            </h3>
+            <p>
+              To keep the CLI in your project, install it as a development
+              dependency. You can then run <code>npx porth build</code> or check
+              your environment with <code>npx porth doctor</code>.
+            </p>
+            <Command value="npm install -D porth-cli" />
+            <h3>
+              <a href={npm + "porth-core"}>
+                porth-core <ArrowUpRight />
+              </a>
+            </h3>
+            <p>
+              Optional for APK builds. Add this library if your app needs local
+              storage or SQLite in the browser and on Android.
+            </p>
+            <Command value="npm install porth-core" />
+          </div>
         </section>
       </main>
       <footer>

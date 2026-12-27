@@ -12,12 +12,17 @@ try {
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.url());
   });
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 950 });
     await page.goto(process.argv[2] || "http://localhost:4287", {
       waitUntil: "networkidle",
     });
     await page.evaluate(() => document.fonts.ready);
+    await page.locator(".diagram").evaluate((image) => image.decode());
+    assert.equal(
+      await page.locator(".hero code").textContent(),
+      "npx porth-cli build",
+    );
     await sharp(await page.screenshot())
       .resize(Math.min(width, 950))
       .toFile("/tmp/porth-" + width + ".png");

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" viewBox="0 0 355 374" aria-label="Vite reading log packaged into an Android app">
+<defs><symbol id="logo" viewBox="0 0 32 32"><path fill="currentColor" d="M3 31V2h15a10 10 0 010 20h-6v-6h6a4 4 0 000-8H9v19Z"/></symbol>
+<pattern id="squares" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 17V0H17" stroke="#b8cdff" fill="none"/></pattern>
+<g id="graph">
+<path d="M0 9H115M0 27H115M0 45H115" stroke="#dbe5ff"/>
+<path d="M0 38L19 26L38 32L57 14L76 29L95 5L114 8V50H0Z" fill="#dce7ff"/>
+<path d="M0 38L19 26L38 32L57 14L76 29L95 5L114 8" fill="none" stroke="#164bef" stroke-width="3" stroke-linejoin="round"/>
+</g></defs>
+<rect x="3" y="17" width="348" height="340" fill="url(#squares)"/>
+<path d="M3 23V17H9M345 17H351V23M3 351V357H9M345 357H351V351" stroke="#1648e4" fill="none"/>
+<g font-family="monospace" font-size="12" fill="#123fc5"><text x="10" y="60">VITE APP</text><text x="203" y="343">ANDROID APK</text></g>
+<rect x="14" y="81" width="153" height="143" rx="6" fill="#aac2ff"/>
+<rect x="10" y="76" width="153" height="143" rx="6" fill="white" stroke="#123fc5" stroke-width="2"/>
+<path d="M10 98H163" stroke="#123fc5"/><g fill="#123fc5"><circle cx="20" cy="87" r="2"/><circle cx="27" cy="87" r="2"/><circle cx="34" cy="87" r="2"/>
+<text x="53" y="90" font-size="9" font-family="monospace">localhost:5173</text>
+<text x="22" y="119" font-size="11" font-weight="600">Reading log</text><text x="22" y="146" font-size="24" font-weight="bold">140<tspan font-size="12"> pages</tspan></text>
+<use href="#graph" transform="translate(22 152) scale(1.12 1)"/>
+</g>
+<path d="M86 224V275Q86 287 98 287H187" fill="none" stroke="#1549ef" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M179 280l9 7-9 7" stroke="#1549ef" stroke-width="2.5" fill="none"/>
+<rect x="112" y="268" width="38" height="38" rx="8" fill="#1549ef"/><use href="#logo" x="119" y="275" width="24" height="24" color="white"/>
+<g transform="translate(197 35)">
+<rect x="6" y="4" width="141" height="278" rx="24" fill="#9cb6ff"/>
+<rect x="139" y="54" width="5" height="36" rx="2" fill="#123fc5"/><rect x="139" y="98" width="5" height="18" rx="2" fill="#123fc5"/>
+<rect width="141" height="278" rx="24" fill="#0c308f"/>
+<rect x="5" y="5" width="131" height="268" rx="20" fill="#fff"/>
+<circle cx="70" cy="14" r="4" fill="#0c308f"/>
+<g fill="#103baf" font-weight="bold">
+<text x="17" y="20" font-size="9">9:41</text><path d="M98 19l7-6v6Z M109 13h10v6h-10z"/>
+<text x="15" y="52" font-size="14">Reading log</text>
+<text x="15" y="84" font-size="28">140<tspan font-size="12"> pages</tspan></text>
+<use href="#graph" transform="translate(15 95) scale(.97 1.12)"/>
+<text x="15" y="166" textLength="110" lengthAdjust="spacing" font-size="8" font-family="monospace">M T W T F S S</text>
+<rect x="14" y="183" width="113" height="50" rx="7" fill="#eaf0ff"/>
+<text x="23" y="202" font-size="10" font-weight="normal">Daily average</text><text x="23" y="222" font-size="16">20 pages</text>
+<rect x="49" y="263" width="43" height="3" rx="2"/>
+</g></g></svg>

@@ -4,7 +4,7 @@ Next.js static site for [Porth](https://github.com/MuneerAhmed03/porth).
 
 Use Node.js 22 or later. Run `npm ci` and `npm run dev` locally. Run `npm run build` to export the site to `out/`. Serve the exported files with `npm start`.
 
-Regenerate the original landscape graphics with `node scripts/landscape.mjs`. The Vite and GitHub marks come from Vite and Primer Octicons. Licenses are in public/.
+The browser and Android illustrations share a reading log in `public/blueprint.svg`. The Inter license is in `public/inter-license.txt`.
 
 For browser checks, install Chromium with `npx playwright install chromium`, then run `node scripts/check.mjs https://porth.pages.dev` or pass a local server URL.
 
