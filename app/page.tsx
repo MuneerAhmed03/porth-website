@@ -1,6 +1,21 @@
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowUp,
+  ArrowRight,
+  ArrowDown,
+  Smartphone,
+  WifiOff,
+  MessagesSquare,
+  Database,
+  FolderOpen,
+  Sparkles,
+  BookOpen,
+  Sprout,
+  CookingPot,
+} from "lucide-react";
 import { Command } from "./command";
 const repo = "https://github.com/MuneerAhmed03/porth";
+const skill = repo + "/tree/main/skills/porth-storage-layer-vite";
 const install = "npm install porth-core";
 function Brand() {
   return (
@@ -16,8 +31,9 @@ export default function Home() {
       <header id="top">
         <Brand />
         <nav>
-          <a href="#setup">01 Setup</a>
-          <a href="#docs">02 Docs</a>
+          <a href="#how">How it works</a>
+          <a href="#examples">Examples</a>
+          <a href="#docs">Docs</a>
           <a href={repo}>
             GitHub <ArrowUpRight />
           </a>
@@ -26,41 +42,161 @@ export default function Home() {
       <main>
         <section className="hero">
           <div>
-            <span className="label">Fig. 01　 /　 v0.1.1</span>
-            <h1>Vite → APK</h1>
+            <h1>
+              From your chat
+              <br /> to your <span>home screen.</span>
+            </h1>
             <p>
-              Build a signed Android APK from your Vite app. Porth runs your UI
-              in a WebView.
+              Take your agent’s artifacts beyond the chat window. Install them
+              on Android. Use them offline. Keep your data on your device.
             </p>
-            <Command value={install} />
-            <a className="start" href="#setup">
-              Set up Node.js and Docker <ArrowUpRight />
-            </a>
+            <div className="actions">
+              <a className="primary start" href="#setup">
+                Get started <ArrowRight />
+              </a>
+              <a href="#how">
+                See how it works <ArrowDown />
+              </a>
+            </div>
           </div>
           <img
             className="diagram"
             src="/blueprint.svg"
             width="355"
             height="374"
-            alt="Porth packages a Vite reading log into an Android APK. The same reading history appears in the browser and on the phone."
+            alt="A reading log made in chat, shown in a desktop preview and as an Android app with the same weekly chart."
           />
         </section>
-        <div className="flow">
-          <span>01　Vite project</span>
-          <span>02　WebView</span>
-          <span>03　dist/app.apk</span>
-        </div>
-        <section id="setup" className="guide">
+        <section className="band">
+          <h2>Built for everyday use</h2>
+          <div className="features">
+            <article>
+              <Smartphone />
+              <h3>Open with a tap</h3>
+              <p>
+                Pin your app to your <span>home screen.</span> Jump back in
+                without finding the original chat.
+              </p>
+            </article>
+            <article>
+              <WifiOff />
+              <h3>Use it offline</h3>
+              <p>
+                Log a chapter on the train. Features that use cloud services
+                still need a connection.
+              </p>
+            </article>
+            <article>
+              <MessagesSquare />
+              <h3>Keep editing</h3>
+              <p>
+                Ask your agent to add a reading goal or change the layout. Build
+                and install the update.
+              </p>
+            </article>
+            <article>
+              <Database />
+              <h3>Save on your phone</h3>
+              <p>
+                Ask your agent to save entries on the device so you can keep a
+                journal without an account.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="setup" className="band">
+          <span className="label" id="how">
+            How it works
+          </span>
+          <h2>
+            Already built something?
+            <br />
+            You’re halfway there.
+          </h2>
+          <div className="steps">
+            <article>
+              <FolderOpen />
+              <h3>1. Share the files</h3>
+              <p>
+                Open your project in a coding agent on your computer. If you
+                built it in chat, export the code first. A chat link alone won’t
+                work, and chat data won’t transfer automatically.
+              </p>
+            </article>
+            <article>
+              <Sparkles />
+              <h3>2. Give it the Porth skill</h3>
+              <p>
+                Ask your agent to install the linked skill folder, including its
+                references, and follow its instructions. It can adapt exported
+                code to Vite.
+              </p>
+              <a className="primary" href={skill}>
+                Get the skill <ArrowUpRight />
+              </a>
+            </article>
+            <article>
+              <Smartphone />
+              <h3>3. Ask for your app</h3>
+              <Command
+                prompt
+                value="Make this an Android app I can install on my phone."
+              />
+              <p>
+                Start Docker on your computer for the build. Transfer the
+                finished APK to your Android phone and open it to install.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="examples" className="band">
+          <span className="label">Examples</span>
+          <h2>What would you take with you?</h2>
+          <div className="steps">
+            <article>
+              <BookOpen />
+              <h3>Reading journal</h3>
+              <p>
+                Record pages as you read and see your progress over the week.
+              </p>
+            </article>
+            <article>
+              <Sprout />
+              <h3>Plant diary</h3>
+              <p>
+                Check when you last watered each pot and jot down new growth.
+              </p>
+            </article>
+            <article>
+              <CookingPot />
+              <h3>Recipe book</h3>
+              <p>
+                Keep family recipes handy and adjust portions while you cook.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="docs" className="guide">
           <div>
-            <span className="label">01 / Setup</span>
+            <span className="label">For developers</span>
             <h2>Build your first APK</h2>
+            <p>For existing Vite projects with Docker running.</p>
+            <p>
+              <a href={repo + "/tree/main/porth-cli#readme"}>
+                CLI docs <ArrowUpRight />
+              </a>
+              　
+              <a href={repo + "#readme"}>
+                Porth guide <ArrowUpRight />
+              </a>
+            </p>
           </div>
           <div>
             <h3>Install Porth</h3>
             <p>
               From the folder containing your Vite app’s{" "}
               <code>package.json</code>, install{" "}
-              <a href="https://www.npmjs.com/package/porth-core">
+              <a href="https://github.com/MuneerAhmed03/porth-core#readme">
                 porth-core <ArrowUpRight />
               </a>
               . The package includes the runtime and the <code>porth</code> CLI.
@@ -91,9 +227,9 @@ export default function Home() {
             </p>
           </div>
         </section>
-        <section id="docs" className="guide">
+        <section id="data" className="guide">
           <div>
-            <span className="label">02 / Docs</span>
+            <span className="label">For developers</span>
             <h2>Development and data</h2>
           </div>
           <div>

@@ -1,7 +1,13 @@
 "use client";
 import { useState, useRef } from "react";
 import { Copy, Check } from "lucide-react";
-export function Command({ value }: { value: string }) {
+export function Command({
+  value,
+  prompt = false,
+}: {
+  value: string;
+  prompt?: boolean;
+}) {
   const [status, set] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const code = useRef<HTMLElement>(null);
@@ -17,9 +23,12 @@ export function Command({ value }: { value: string }) {
     timer.current = setTimeout(() => set(""), 1800);
   }
   return (
-    <div className="cmd">
+    <div className={prompt ? "cmd prompt" : "cmd"}>
       <code ref={code}>{value}</code>
-      <button aria-label="Copy command" onClick={copy}>
+      <button
+        aria-label={prompt ? "Copy prompt" : "Copy command"}
+        onClick={copy}
+      >
         {status === "Copied" ? <Check /> : <Copy />}
         <span role="status">{status}</span>
       </button>

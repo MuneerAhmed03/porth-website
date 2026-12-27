@@ -20,8 +20,16 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.locator(".diagram").evaluate((image) => image.decode());
     assert.equal(
-      await page.locator(".hero code").textContent(),
-      "npm install porth-core",
+      await page.locator(".prompt code").textContent(),
+      "Make this an Android app I can install on my phone.",
+    );
+    assert.match(
+      await page.locator("h1").textContent(),
+      /From your chat to your home screen/,
+    );
+    assert.equal(
+      await page.locator("#setup a.primary").getAttribute("href"),
+      "https://github.com/MuneerAhmed03/porth/tree/main/skills/porth-storage-layer-vite",
     );
     const commands = await page.locator(".guide .cmd code").allTextContents();
     for (const command of [
@@ -38,9 +46,9 @@ try {
     );
     assert.match(
       await page.locator('meta[name="description"]').getAttribute("content"),
-      /npm install porth-core/,
+      /built in chat/,
     );
-    assert.deepEqual(await page.locator("#docs pre code").allTextContents(), [
+    assert.deepEqual(await page.locator("#data pre code").allTextContents(), [
       "import { Storage, DB } from 'porth-core'",
       "import { createPorthDrizzle } from 'porth-core/drizzle'",
     ]);
@@ -52,6 +60,14 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    for (const link of await page
+      .locator('nav a[href^="#"], .actions a, footer a')
+      .all()) {
+      const anchor = await link.getAttribute("href");
+      assert.equal(await page.locator(anchor).count(), 1);
+      await link.click();
+      assert(page.url().endsWith(anchor));
+    }
     await page.locator(".start").click();
     assert(page.url().endsWith("#setup"));
     for (const cmd of await page.locator(".cmd").all()) {
