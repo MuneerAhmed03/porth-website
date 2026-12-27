@@ -21,11 +21,11 @@ try {
     await page.locator(".diagram").evaluate((image) => image.decode());
     assert.equal(
       await page.locator(".hero code").textContent(),
-      "npm install porth@npm:porth-core",
+      "npm install porth-core",
     );
     const commands = await page.locator(".guide .cmd code").allTextContents();
     for (const command of [
-      "npm install porth@npm:porth-core",
+      "npm install porth-core",
       "npx porth build",
       "npx porth dev",
       "npx porth dev-build",
@@ -34,8 +34,16 @@ try {
       assert(commands.includes(command));
     assert.doesNotMatch(
       await page.locator("main").innerText(),
-      /porth-cli|npm install porth(?!@npm:porth-core)|--no-pull|v0\.1\.0/,
+      /porth-cli|alias|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0/,
     );
+    assert.match(
+      await page.locator('meta[name="description"]').getAttribute("content"),
+      /npm install porth-core/,
+    );
+    assert.deepEqual(await page.locator("#docs pre code").allTextContents(), [
+      "import { Storage, DB } from 'porth-core'",
+      "import { createPorthDrizzle } from 'porth-core/drizzle'",
+    ]);
     await sharp(await page.screenshot())
       .resize(Math.min(width, 950))
       .toFile("/tmp/porth-" + width + ".png");

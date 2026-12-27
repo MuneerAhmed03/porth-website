@@ -1,7 +1,7 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { Command } from "./command";
 const repo = "https://github.com/MuneerAhmed03/porth";
-const install = "npm install porth@npm:porth-core";
+const install = "npm install porth-core";
 function Brand() {
   return (
     <a className="brand" href="#top">
@@ -62,15 +62,10 @@ export default function Home() {
               <code>package.json</code>, install{" "}
               <a href="https://www.npmjs.com/package/porth-core">
                 porth-core <ArrowUpRight />
-              </a>{" "}
-              under the name <code>porth</code>. Version 0.1.1 includes both the
-              runtime and the CLI.
+              </a>
+              . The package includes the runtime and the <code>porth</code> CLI.
             </p>
             <Command value={install} />
-            <p>
-              Already using <code>porth-core</code>? Upgrade to 0.1.1 or later
-              without the alias to keep your existing imports.
-            </p>
             <h3>Build with Docker</h3>
             <p>
               Start Docker and make sure your Vite build writes to{" "}
@@ -120,12 +115,12 @@ export default function Home() {
             </p>
             <h3>Save data offline</h3>
             <p>
-              Import runtime APIs from <code>porth</code>. For example, use{" "}
+              Import runtime APIs from <code>porth-core</code>. For example, use{" "}
               <code>Storage</code> for the last book you opened and{" "}
               <code>DB</code> for a SQLite reading journal.
             </p>
             <pre>
-              <code>{"import { Storage, DB } from 'porth'"}</code>
+              <code>{"import { Storage, DB } from 'porth-core'"}</code>
             </pre>
             <h3>Use Drizzle for structured data</h3>
             <p>
@@ -138,7 +133,7 @@ export default function Home() {
             <p>Import the adapter from Porth’s Drizzle entry point.</p>
             <pre>
               <code>
-                {"import { createPorthDrizzle } from 'porth/drizzle'"}
+                {"import { createPorthDrizzle } from 'porth-core/drizzle'"}
               </code>
             </pre>
             <p>
