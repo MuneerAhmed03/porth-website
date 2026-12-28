@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import { Command } from "./command";
 const repo = "https://github.com/MuneerAhmed03/porth";
-const skill = repo + "/tree/main/skills/porth-storage-layer-vite";
 const install = "npm install porth-core";
 function Brand() {
   return (
@@ -125,23 +124,20 @@ export default function Home() {
             </article>
             <article>
               <Sparkles />
-              <h3>2. Give it the Porth skill</h3>
+              <h3>2. Ask for your app</h3>
               <p>
-                Ask your agent to install the linked skill folder, including its
-                references, and follow its instructions. It can adapt exported
-                code to Vite.
+                Copy this prompt into your coding agent. It installs{" "}
+                <code>porth-core</code> and adds the bundled skill so your agent
+                can adapt exported code to Vite and build your app.
               </p>
-              <a className="primary" href={skill}>
-                Get the skill <ArrowUpRight />
-              </a>
+              <Command
+                prompt
+                value="Run npm install porth-core && npx porth skill install in this project, read the SKILL.md path it prints, and use Porth to build my Android APK."
+              />
             </article>
             <article>
               <Smartphone />
-              <h3>3. Ask for your app</h3>
-              <Command
-                prompt
-                value="Make this an Android app I can install on my phone."
-              />
+              <h3>3. Build and install</h3>
               <p>
                 Start Docker on your computer for the build. Transfer the
                 finished APK to your Android phone and open it to install.
@@ -225,6 +221,17 @@ export default function Home() {
               Keep a private backup of your signing key and password. You’ll
               need them to update the installed app.
             </p>
+            <h3>Agent skill commands</h3>
+            <p>
+              The Porth skill ships inside <code>porth-core</code>. After
+              installing <code>porth-core</code>, you can also print the
+              instructions directly, install the skill globally, or target
+              Claude or Codex.
+            </p>
+            <Command value="npx porth skill print" />
+            <Command value="npx porth skill install --global" />
+            <Command value="npx porth skill install --agent claude" />
+            <Command value="npx porth skill install --agent codex" />
           </div>
         </section>
         <section id="data" className="guide">

@@ -21,20 +21,21 @@ try {
     await page.locator(".diagram").evaluate((image) => image.decode());
     assert.equal(
       await page.locator(".prompt code").textContent(),
-      "Make this an Android app I can install on my phone.",
+      "Run npm install porth-core && npx porth skill install in this project, read the SKILL.md path it prints, and use Porth to build my Android APK.",
     );
     assert.match(
       await page.locator("h1").textContent(),
       /From your chat to your home screen/,
     );
-    assert.equal(
-      await page.locator("#setup a.primary").getAttribute("href"),
-      "https://github.com/MuneerAhmed03/porth/tree/main/skills/porth-storage-layer-vite",
-    );
+    assert.equal(await page.locator('a[href*="skills/"]').count(), 0);
     const commands = await page.locator(".guide .cmd code").allTextContents();
     for (const command of [
       "npm install porth-core",
       "npx porth build",
+      "npx porth skill print",
+      "npx porth skill install --global",
+      "npx porth skill install --agent claude",
+      "npx porth skill install --agent codex",
       "npx porth dev",
       "npx porth dev-build",
       "npx porth drizzle bundle",
@@ -42,7 +43,7 @@ try {
       assert(commands.includes(command));
     assert.doesNotMatch(
       await page.locator("main").innerText(),
-      /porth-cli|alias|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0/,
+      /porth-cli|alias|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|Get the skill/,
     );
     assert.match(
       await page.locator('meta[name="description"]').getAttribute("content"),

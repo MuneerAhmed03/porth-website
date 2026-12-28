@@ -334,6 +334,7 @@ article .primary {
 .prompt code {
   font: inherit;
   padding: 12px 0;
+  overflow-wrap: anywhere;
 }
 .prompt code:before {
   content: none;
