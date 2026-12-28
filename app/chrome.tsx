@@ -15,7 +15,13 @@ export function Brand({ href = "#top" }: { href?: string }) {
   );
 }
 
-export function SiteHeader({ home = false }: { home?: boolean }) {
+export function SiteHeader({
+  home = false,
+  skills = false,
+}: {
+  home?: boolean;
+  skills?: boolean;
+}) {
   const prefix = home ? "" : "/";
   return (
     <header id="top">
@@ -23,7 +29,10 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       <nav aria-label="Main navigation">
         <a href={prefix + "#examples"}>Examples</a>
         <a href={prefix + "#how"}>How it works</a>
-        <a href="/docs" aria-current={home ? undefined : "page"}>
+        <a href="/skills" aria-current={skills ? "page" : undefined}>
+          Skills
+        </a>
+        <a href="/docs" aria-current={home || skills ? undefined : "page"}>
           Docs
         </a>
         <a href={repo}>
@@ -42,6 +51,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
     <footer>
       <Brand href={home ? "#top" : "/"} />
       <div className="footer-links">
+        <a href="/skills">Skills</a>
         <a href="/docs">Docs</a>
         <a href={repo}>
           GitHub <ArrowUpRight />
