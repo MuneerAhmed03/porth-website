@@ -5,7 +5,7 @@ import {
   WifiOff,
   HardDrive,
   MessagesSquare,
-  FolderOpen,
+  MessageSquare,
   Sparkles,
   Smartphone,
   ChevronDown,
@@ -254,10 +254,6 @@ export default function Home() {
         <section id="how" className="band">
           <span className="label">How it works</span>
           <h2>Let your agent do the work.</h2>
-          <p className="section-lead">
-            The Porth skill teaches your coding agent how to add local storage
-            and package your Android APK.
-          </p>
           <div className="prereqs">
             <div>
               <strong>Before you start:</strong> Install Node.js and start
@@ -274,9 +270,12 @@ export default function Home() {
               </span>
               <div>
                 <h3>
-                  <FolderOpen /> Open your project
+                  <MessageSquare /> Describe what you want to build
                 </h3>
-                <p>Open your project folder in your coding agent.</p>
+                <p>
+                  Tell your coding agent what your app should do. For example,
+                  ‘Build me a workout log that tracks my sets and reps.’
+                </p>
               </div>
             </li>
             <li>
@@ -288,8 +287,8 @@ export default function Home() {
                   <Sparkles /> Paste this prompt
                 </h3>
                 <p>
-                  If your project isn’t set up with Vite yet, your agent will
-                  handle that before building.
+                  Once your agent has built the app, paste this into the same
+                  conversation.
                 </p>
                 <Command prompt label="Copy setup prompt" value={setupPrompt} />
               </div>

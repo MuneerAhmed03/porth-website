@@ -92,12 +92,6 @@ export default function DocsPage() {
               <code>porth-build-cache-v1</code> Docker volume.
             </p>
             <Command value="npx porth build" />
-            <p>
-              To skip the shared cache volume on a run, pass{" "}
-              <code>--no-cache</code>. To pin or swap the builder image, pass{" "}
-              <code>--builder-image</code>:
-            </p>
-            <Command value="npx porth build --builder-image ghcr.io/muneerahmed03/porth-builder:0.2.0" />
             <h3>Install on Android</h3>
             <p>
               Copy <code>dist/app.apk</code> to your phone and open it to

@@ -8,7 +8,7 @@ const setupPrompt =
 const prereqCopy =
   "Install Node.js and start Docker. Porth handles the Android build environment for you.";
 const forbiddenCopy =
-  /export|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
+  /export|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|the porth skill teaches your coding agent|to skip the shared cache volume|--builder-image|ghcr\.io\/muneerahmed03\/porth-builder|if your project isn’t set up with vite yet|open your project|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
 const expectedFaqs = [
   "Do I need coding experience?",
   "Do I need to host my app anywhere?",
@@ -122,10 +122,18 @@ try {
       "/docs#prerequisites",
     );
 
-    // Step 1 assumes visitor already has project folder
+    // Step 1 and Step 2 updated wording
+    assert.equal(
+      (await page.locator("#setup li").first().locator("h3").textContent()).trim(),
+      "Describe what you want to build",
+    );
     assert.equal(
       (await page.locator("#setup li").first().locator("p").textContent()).trim(),
-      "Open your project folder in your coding agent.",
+      "Tell your coding agent what your app should do. For example, ‘Build me a workout log that tracks my sets and reps.’",
+    );
+    assert.equal(
+      (await page.locator("#setup li").nth(1).locator("p").textContent()).trim(),
+      "Once your agent has built the app, paste this into the same conversation.",
     );
 
     // Exact main prompt
