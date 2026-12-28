@@ -1,43 +1,169 @@
 import {
   ArrowUpRight,
-  ArrowUp,
   ArrowRight,
   ArrowDown,
-  Smartphone,
-  WifiOff,
-  MessagesSquare,
+  CodeXml,
   Database,
-  FolderOpen,
+  MessagesSquare,
+  MessageSquare,
   Sparkles,
-  BookOpen,
-  Sprout,
-  CookingPot,
+  Smartphone,
+  ChevronDown,
+  Check,
 } from "lucide-react";
-import { Command } from "./command";
-const repo = "https://github.com/MuneerAhmed03/porth";
-const install = "npm install porth-core";
-function Brand() {
+import { Command, CopyPromptButton } from "./command";
+import { SiteHeader, SiteFooter, repo, setupPrompt } from "./chrome";
+
+const examples = [
+  {
+    id: "expense",
+    title: "Expense tracker",
+    caption: "Log daily spending and watch your monthly budget.",
+    prompt:
+      "Build an offline expense tracker as an Android app using Porth. Track daily spending, categories, and a monthly budget saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+  },
+  {
+    id: "workout",
+    title: "Workout log",
+    caption: "Track sets, reps, and weights between rests.",
+    prompt:
+      "Build an offline workout log as an Android app using Porth. Log exercises, sets, reps, and weights with workout history saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+  },
+  {
+    id: "reading",
+    title: "Reading journal",
+    caption: "Jot down pages and see your weekly pace.",
+    prompt:
+      "Build an offline reading journal as an Android app using Porth. Track books, daily pages, and weekly reading progress saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need coding experience?",
+    a: "No Android or mobile coding experience is needed. You just need Node.js, Docker, and comfort opening a folder in your coding agent.",
+  },
+  {
+    q: "Do I need to host my app anywhere?",
+    a: "No. Porth packages your app as an APK you install directly on your Android phone—no web host or Play Store account required.",
+  },
+  {
+    q: "How do I update my app later?",
+    a: "Ask your agent for changes, rebuild with Porth, and install the new APK over the old one. Back up .porth/keystore/release.p12 and your signing password so Android accepts updates.",
+  },
+  {
+    q: "Does Porth send my app data anywhere?",
+    a: "No. Data saved with Porth stays on your phone. Your coding agent uses the internet while building, Docker pulls the builder image once, and any external APIs your own app calls still use the network.",
+  },
+  {
+    q: "Are there offline limits?",
+    a: "Local screens and data saved on your device work offline on Android. Cloud APIs, logins, and remote databases still need a connection—Porth doesn’t make cloud services offline automatically.",
+  },
+  {
+    q: "What about iOS?",
+    a: "Not yet. Porth currently builds sideloadable Android APKs only.",
+  },
+];
+
+function ExampleScreen({ id }: { id: string }) {
+  if (id === "expense") {
+    return (
+      <div className="mock-screen" aria-hidden="true">
+        <div className="mock-notch" />
+        <div className="mock-top">
+          <span>March budget</span>
+          <span className="mock-pill">68%</span>
+        </div>
+        <div className="mock-metric">
+          $412.60 <span>of $600</span>
+        </div>
+        <div className="mock-bar">
+          <i style={{ width: "68%" }} />
+        </div>
+        <ul className="mock-list">
+          <li>
+            <span>Groceries</span>
+            <b>$52.10</b>
+          </li>
+          <li>
+            <span>Transit pass</span>
+            <b>$38.00</b>
+          </li>
+          <li>
+            <span>Coffee</span>
+            <b>$4.50</b>
+          </li>
+        </ul>
+      </div>
+    );
+  }
+  if (id === "workout") {
+    return (
+      <div className="mock-screen" aria-hidden="true">
+        <div className="mock-notch" />
+        <div className="mock-top">
+          <span>Push day</span>
+          <span className="mock-pill">45 min</span>
+        </div>
+        <div className="mock-metric">
+          3 <span>exercises</span>
+        </div>
+        <ul className="mock-list">
+          <li>
+            <span>Bench press · 3×8</span>
+            <b>60 kg</b>
+          </li>
+          <li>
+            <span>Overhead press</span>
+            <b>3×10</b>
+          </li>
+          <li className="mock-done">
+            <span>
+              <Check /> Dips
+            </span>
+            <b>3×12</b>
+          </li>
+        </ul>
+        <div className="mock-days">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+            <span key={i} className={i === 0 || i === 2 || i === 4 ? "on" : ""}>
+              {d}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
-    <a className="brand" href="#top">
-      <img src="/icon.svg" alt="" width="32" height="32" />
-      Porth
-    </a>
+    <div className="mock-screen" aria-hidden="true">
+      <div className="mock-notch" />
+      <div className="mock-top">
+        <span>Reading log</span>
+        <span className="mock-pill">7 days</span>
+      </div>
+      <div className="mock-metric">
+        140 <span>pages</span>
+      </div>
+      <div className="mock-chart">
+        {[35, 58, 44, 78, 52, 95, 86].map((h, i) => (
+          <i key={i} style={{ height: `${h}%` }} />
+        ))}
+      </div>
+      <div className="mock-progress-row">
+        <span>Current book</span>
+        <b>p. 214 / 412</b>
+      </div>
+      <div className="mock-bar">
+        <i style={{ width: "52%" }} />
+      </div>
+    </div>
   );
 }
+
 export default function Home() {
   return (
     <>
-      <header id="top">
-        <Brand />
-        <nav>
-          <a href="#how">How it works</a>
-          <a href="#examples">Examples</a>
-          <a href="#docs">Docs</a>
-          <a href={repo}>
-            GitHub <ArrowUpRight />
-          </a>
-        </nav>
-      </header>
+      <SiteHeader home />
       <main>
         <section className="hero">
           <div>
@@ -63,236 +189,165 @@ export default function Home() {
             src="/blueprint.svg"
             width="355"
             height="374"
-            alt="A reading log made in chat, shown in a desktop preview and as an Android app with the same weekly chart."
+            alt="A reading log shown in a desktop preview and as an Android app with the same weekly chart."
           />
         </section>
+
         <section className="band">
-          <h2>Built for everyday use</h2>
+          <h2>Your app, on your terms.</h2>
+          <p className="section-lead">
+            Your data. Your structure. Your integrations.
+          </p>
           <div className="features">
             <article>
-              <Smartphone />
-              <h3>Open with a tap</h3>
+              <CodeXml aria-hidden="true" />
+              <h3>Build with what you know</h3>
               <p>
-                Pin your app to your <span>home screen.</span> Jump back in
-                without finding the original chat.
+                Write React, use your favourite libraries, or let your coding
+                agent do the work. Porth takes care of Android.
               </p>
             </article>
             <article>
-              <WifiOff />
-              <h3>Use it offline</h3>
+              <Database aria-hidden="true" />
+              <h3>Your data, your possibilities</h3>
               <p>
-                Log a chapter on the train. Features that use cloud services
-                still need a connection.
+                Your data lives on your phone, in a database you control. Build
+                your own integrations, exports, and automations.
               </p>
             </article>
             <article>
-              <MessagesSquare />
-              <h3>Keep editing</h3>
+              <MessagesSquare aria-hidden="true" />
+              <h3>Always yours to change</h3>
               <p>
-                Ask your agent to add a reading goal or change the layout. Build
-                and install the update.
-              </p>
-            </article>
-            <article>
-              <Database />
-              <h3>Save on your phone</h3>
-              <p>
-                Ask your agent to save entries on the device so you can keep a
-                journal without an account.
+                Change a screen, add a feature, or rethink the entire experience.
+                Your app evolves with you.
               </p>
             </article>
           </div>
         </section>
-        <section id="setup" className="band">
-          <span className="label" id="how">
-            How it works
-          </span>
-          <h2>
-            Already built something?
-            <br />
-            You’re halfway there.
-          </h2>
-          <div className="steps">
-            <article>
-              <FolderOpen />
-              <h3>1. Share the files</h3>
-              <p>
-                Open your project in a coding agent on your computer. If you
-                built it in chat, export the code first. A chat link alone won’t
-                work, and chat data won’t transfer automatically.
-              </p>
-            </article>
-            <article>
-              <Sparkles />
-              <h3>2. Ask for your app</h3>
-              <p>
-                Copy this prompt into your coding agent. It installs{" "}
-                <code>porth-core</code> and adds the bundled skill so your agent
-                can adapt exported code to Vite and build your app.
-              </p>
-              <Command
-                prompt
-                value="Run npm install porth-core && npx porth skill install in this project, read the SKILL.md path it prints, and use Porth to build my Android APK."
-              />
-            </article>
-            <article>
-              <Smartphone />
-              <h3>3. Build and install</h3>
-              <p>
-                Start Docker on your computer for the build. Transfer the
-                finished APK to your Android phone and open it to install.
-              </p>
-            </article>
-          </div>
-        </section>
+
         <section id="examples" className="band">
-          <span className="label">Examples</span>
-          <h2>What would you take with you?</h2>
-          <div className="steps">
-            <article>
-              <BookOpen />
-              <h3>Reading journal</h3>
-              <p>
-                Record pages as you read and see your progress over the week.
-              </p>
-            </article>
-            <article>
-              <Sprout />
-              <h3>Plant diary</h3>
-              <p>
-                Check when you last watered each pot and jot down new growth.
-              </p>
-            </article>
-            <article>
-              <CookingPot />
-              <h3>Recipe book</h3>
-              <p>
-                Keep family recipes handy and adjust portions while you cook.
-              </p>
-            </article>
+          <h2>Made for an audience of one.</h2>
+          <p className="section-lead">
+            Illustrative previews of personal apps you can build and keep on
+            your phone.
+          </p>
+          <div className="examples-grid">
+            {examples.map((ex) => (
+              <figure key={ex.id} className="example-card">
+                <div className="mock-frame">
+                  <ExampleScreen id={ex.id} />
+                </div>
+                <figcaption>
+                  <h3>{ex.title}</h3>
+                  <p>{ex.caption}</p>
+                  <CopyPromptButton
+                    example={ex.id}
+                    value={ex.prompt}
+                    label={`Copy ${ex.title.toLowerCase()} prompt`}
+                  />
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
-        <section id="docs" className="guide">
+
+        <section id="setup" className="band">
+          <h2 id="how">Let your agent do the work.</h2>
+          <div className="prereqs">
+            <div>
+              <strong>Before you start:</strong> Install Node.js and start
+              Docker. Porth handles the Android build environment for you.
+            </div>
+            <a href="/docs#prerequisites">
+              Setup guide <ArrowRight />
+            </a>
+          </div>
+          <ol className="step-list">
+            <li>
+              <span className="step-num" aria-hidden="true">
+                1
+              </span>
+              <div>
+                <h3>
+                  <MessageSquare /> Describe what you want to build
+                </h3>
+                <p>
+                  Tell your coding agent what your app should do. For example,
+                  ‘Build me a workout log that tracks my sets and reps.’
+                </p>
+              </div>
+            </li>
+            <li>
+              <span className="step-num" aria-hidden="true">
+                2
+              </span>
+              <div>
+                <h3>
+                  <Sparkles /> Paste this prompt
+                </h3>
+                <p>
+                  Once your agent has built the app, paste this into the same
+                  conversation.
+                </p>
+                <Command prompt label="Copy setup prompt" value={setupPrompt} />
+              </div>
+            </li>
+            <li>
+              <span className="step-num" aria-hidden="true">
+                3
+              </span>
+              <div>
+                <h3>
+                  <Smartphone /> Install your app
+                </h3>
+                <p>
+                  Send the finished APK to your Android phone and open it to
+                  install.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="terminal" className="guide">
           <div>
-            <span className="label">For developers</span>
-            <h2>Build your first APK</h2>
-            <p>For existing Vite projects with Docker running.</p>
+            <h2>Prefer the terminal?</h2>
             <p>
-              <a href={repo + "/tree/main/porth-cli#readme"}>
-                CLI docs <ArrowUpRight />
+              From a Vite project with Docker running. The signed APK writes to{" "}
+              <code>dist/app.apk</code>.
+            </p>
+            <p className="link-row">
+              <a href="/docs">
+                Docs <ArrowRight />
               </a>
-              　
-              <a href={repo + "#readme"}>
-                Porth guide <ArrowUpRight />
+              <a href={repo}>
+                GitHub <ArrowUpRight />
               </a>
             </p>
           </div>
           <div>
-            <h3>Install Porth</h3>
-            <p>
-              From the folder containing your Vite app’s{" "}
-              <code>package.json</code>, install{" "}
-              <a href="https://github.com/MuneerAhmed03/porth-core#readme">
-                porth-core <ArrowUpRight />
-              </a>
-              . The package includes the runtime and the <code>porth</code> CLI.
-            </p>
-            <Command value={install} />
-            <h3>Build with Docker</h3>
-            <p>
-              Start Docker and make sure your Vite build writes to{" "}
-              <code>dist/</code>. On Apple Silicon, enable support for Linux
-              AMD64 containers.
-            </p>
+            <Command value="npm install porth-core" />
             <Command value="npx porth build" />
-            <p>
-              Porth builds your web app, pulls the Android builder image from
-              GitHub Container Registry and signs the APK. The first build can
-              take several minutes.
-            </p>
-            <h3>Install on Android</h3>
-            <p>
-              Copy <code>dist/app.apk</code> to your phone and open it to
-              install. If you use Android Debug Bridge, connect your device and
-              run
-            </p>
-            <Command value="adb install ./dist/app.apk" />
-            <p>
-              Keep a private backup of your signing key and password. You’ll
-              need them to update the installed app.
-            </p>
-            <h3>Agent skill commands</h3>
-            <p>
-              The Porth skill ships inside <code>porth-core</code>. After
-              installing <code>porth-core</code>, you can also print the
-              instructions directly, install the skill globally, or target
-              Claude or Codex.
-            </p>
-            <Command value="npx porth skill print" />
-            <Command value="npx porth skill install --global" />
-            <Command value="npx porth skill install --agent claude" />
-            <Command value="npx porth skill install --agent codex" />
           </div>
         </section>
-        <section id="data" className="guide">
-          <div>
-            <span className="label">For developers</span>
-            <h2>Development and data</h2>
-          </div>
-          <div>
-            <h3>Test on your phone</h3>
-            <p>
-              Connect your phone and computer to the same trusted network. Start
-              Vite and leave it running.
-            </p>
-            <Command value="npx porth dev" />
-            <p>
-              With Docker running, open another terminal in your project and
-              build a development APK.
-            </p>
-            <Command value="npx porth dev-build" />
-            <p>
-              Install <code>dist/app-dev.apk</code> on your phone. It loads the
-              app from your development server so you can see changes as you
-              edit.
-            </p>
-            <h3>Save data offline</h3>
-            <p>
-              Import runtime APIs from <code>porth-core</code>. For example, use{" "}
-              <code>Storage</code> for the last book you opened and{" "}
-              <code>DB</code> for a SQLite reading journal.
-            </p>
-            <pre>
-              <code>{"import { Storage, DB } from 'porth-core'"}</code>
-            </pre>
-            <h3>Use Drizzle for structured data</h3>
-            <p>
-              For a journal with books and reading sessions, we recommend
-              Drizzle. Install the ORM separately and add Drizzle Kit as a
-              development dependency for migrations.
-            </p>
-            <Command value="npm install drizzle-orm" />
-            <Command value="npm install -D drizzle-kit" />
-            <p>Import the adapter from Porth’s Drizzle entry point.</p>
-            <pre>
-              <code>
-                {"import { createPorthDrizzle } from 'porth-core/drizzle'"}
-              </code>
-            </pre>
-            <p>
-              After generating migrations with Drizzle Kit, bundle them for the
-              browser and Android.
-            </p>
-            <Command value="npx porth drizzle bundle" />
+
+        <section id="faq" className="band">
+          <h2>Questions, answered.</h2>
+          <div className="faq-list">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>
+                  <span>{item.q}</span>
+                  <ChevronDown aria-hidden="true" />
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
-      <footer>
-        <Brand />
-        <a href="#top">
-          Back to top <ArrowUp />
-        </a>
-      </footer>
+      <SiteFooter home />
     </>
   );
 }
