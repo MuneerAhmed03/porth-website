@@ -2,9 +2,6 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowDown,
-  WifiOff,
-  HardDrive,
-  MessagesSquare,
   MessageSquare,
   Sparkles,
   Smartphone,
@@ -195,29 +192,29 @@ export default function Home() {
 
         <section className="band">
           <h2>Your app, on your terms.</h2>
+          <p className="section-lead">
+            Your data. Your structure. Your integrations.
+          </p>
           <div className="features">
             <article>
-              <WifiOff />
-              <h3>Works offline</h3>
+              <h3>Build with what you know</h3>
               <p>
-                Local screens and saved data work without a signal. Cloud
-                features still need a connection.
+                Write React, use your favourite libraries, or let your coding
+                agent do the work. Porth takes care of Android.
               </p>
             </article>
             <article>
-              <HardDrive />
-              <h3>Stored on your device</h3>
+              <h3>Your data, your possibilities</h3>
               <p>
-                No server or account needed for local data—it stays right on
-                your phone.
+                Your data lives on your phone, in a database you control. Build
+                your own integrations, exports, and automations.
               </p>
             </article>
             <article>
-              <MessagesSquare />
               <h3>Always yours to change</h3>
               <p>
-                Ask your agent to tweak a screen or add a feature, rebuild, and
-                install the update.
+                Change a screen, add a feature, or rethink the entire experience.
+                Your app evolves with you.
               </p>
             </article>
           </div>

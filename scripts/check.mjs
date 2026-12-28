@@ -8,7 +8,7 @@ const setupPrompt =
 const prereqCopy =
   "Install Node.js and start Docker. Porth handles the Android build environment for you.";
 const forbiddenCopy =
-  /export|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|the porth skill teaches your coding agent|to skip the shared cache volume|--builder-image|ghcr\.io\/muneerahmed03\/porth-builder|if your project isn’t set up with vite yet|open your project|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
+  /export(?!s, and automations\.)|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|the porth skill teaches your coding agent|to skip the shared cache volume|--builder-image|ghcr\.io\/muneerahmed03\/porth-builder|if your project isn’t set up with vite yet|open your project|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
 const expectedFaqs = [
   "Do I need coding experience?",
   "Do I need to host my app anywhere?",
@@ -99,8 +99,10 @@ try {
 
     // Benefits copy check
     const benefitsText = await page.locator(".features").innerText();
-    assert.match(benefitsText, /Works offline/);
-    assert.match(benefitsText, /Stored on your device/);
+    assert.equal(await page.locator(".features svg").count(), 0);
+    assert.equal(await page.locator(".section-lead:has(+ .features)").innerText(), "Your data. Your structure. Your integrations.");
+    assert.match(benefitsText, /Build with what you know/);
+    assert.match(benefitsText, /Your data, your possibilities/);
     assert.match(benefitsText, /Always yours to change/);
     assert.doesNotMatch(benefitsText, /reading|chapter|book/i);
 
