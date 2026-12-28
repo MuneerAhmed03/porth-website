@@ -448,19 +448,23 @@ h3 {
 .step-list {
   list-style: none;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-top: 1px solid var(--rule);
 }
 .step-list li {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 16px;
   padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
   align-items: start;
+}
+.step-list li:not(:last-child) {
+  border-bottom: 1px solid var(--rule);
+}
+.step-list li:last-child {
+  padding-bottom: 0;
 }
 .step-num {
   width: 34px;
@@ -609,7 +613,7 @@ button {
   margin-top: 24px;
   border-top: 1px solid var(--rule);
 }
-.faq-list details {
+.faq-list details:not(:last-child) {
   border-bottom: 1px solid var(--rule);
 }
 .faq-list summary {

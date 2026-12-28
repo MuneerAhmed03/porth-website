@@ -252,8 +252,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how" className="band">
-          <h2>Let your agent do the work.</h2>
+        <section id="setup" className="band">
+          <h2 id="how">Let your agent do the work.</h2>
           <div className="prereqs">
             <div>
               <strong>Before you start:</strong> Install Node.js and start
@@ -263,7 +263,7 @@ export default function Home() {
               Setup guide <ArrowRight />
             </a>
           </div>
-          <ol className="step-list" id="setup">
+          <ol className="step-list">
             <li>
               <span className="step-num" aria-hidden="true">
                 1

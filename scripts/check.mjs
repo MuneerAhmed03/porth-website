@@ -127,6 +127,14 @@ try {
       "/docs#prerequisites",
     );
 
+    // Get started (#setup) targets the full setup section including heading & prerequisites
+    assert.equal(
+      (await page.locator("#setup h2").textContent()).trim(),
+      "Let your agent do the work.",
+    );
+    assert.equal(await page.locator("#setup .prereqs").count(), 1);
+    assert.equal(await page.locator("#setup .step-list li").count(), 3);
+
     // Step 1 and Step 2 updated wording
     assert.equal(
       (await page.locator("#setup li").first().locator("h3").textContent()).trim(),
