@@ -106,7 +106,7 @@ export default function DocsPage() {
             <span className="label">Coding agents</span>
             <h2>Agent skill options</h2>
             <p>
-              The <a href="/skills">Porth skill</a> ships inside <code>porth-core</code> (0.1.2+).
+              The Porth skill ships inside <code>porth-core</code> (0.1.2+).
             </p>
           </div>
           <div>

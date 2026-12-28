@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import sharp from "sharp";
@@ -60,9 +59,7 @@ try {
       await page.locator("header nav a").allTextContents()
     ).map((t) => t.trim());
     assert.deepEqual(navLabels, [
-      "Examples",
       "How it works",
-      "Skills",
       "Docs",
       "GitHub",
       "Get started",
@@ -72,7 +69,7 @@ try {
     const footerLabels = (
       await page.locator("footer .footer-links a").allTextContents()
     ).map((t) => t.trim());
-    assert.deepEqual(footerLabels, ["Skills", "Docs", "GitHub", "npm"]);
+    assert.deepEqual(footerLabels, ["Docs", "GitHub", "npm"]);
 
     // Hero copy, alt text, and buttons
     assert.match(
@@ -101,16 +98,8 @@ try {
 
     // Benefits copy check
     const benefitsText = await page.locator(".features").innerText();
-    assert.equal(
-      await page
-        .locator('.features article:has(> svg[aria-hidden="true"])')
-        .count(),
-      3,
-    );
-    assert.equal(
-      await page.locator(".section-lead:has(+ .features)").innerText(),
-      "Your data. Your structure. Your integrations.",
-    );
+    assert.equal(await page.locator('.features article:has(> svg[aria-hidden="true"])').count(), 3);
+    assert.equal(await page.locator(".section-lead:has(+ .features)").innerText(), "Your data. Your structure. Your integrations.");
     assert.match(benefitsText, /Build with what you know/);
     assert.match(benefitsText, /Your data, your possibilities/);
     assert.match(benefitsText, /Always yours to change/);
@@ -121,24 +110,18 @@ try {
     assert.equal(await page.locator(".copy-prompt").count(), 3);
 
     // Exact prerequisite wording appears before the setup prompt
-    assert.match(
-      await page.locator(".prereqs").innerText(),
-      new RegExp(prereqCopy.replace(".", "\\.")),
-    );
+    assert.match(await page.locator(".prereqs").innerText(), new RegExp(prereqCopy.replace(".", "\\.")));
     const prereqsBeforePrompt = await page.evaluate(() => {
       const prereqs = document.querySelector(".prereqs");
       const prompt = document.querySelector(".prompt");
       return Boolean(
         prereqs &&
-        prompt &&
-        prereqs.compareDocumentPosition(prompt) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+          prompt &&
+          prereqs.compareDocumentPosition(prompt) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
       );
     });
-    assert(
-      prereqsBeforePrompt,
-      "Prerequisites must appear before setup prompt",
-    );
+    assert(prereqsBeforePrompt, "Prerequisites must appear before setup prompt");
     assert.equal(
       await page.locator(".prereqs a").getAttribute("href"),
       "/docs#prerequisites",
@@ -146,21 +129,15 @@ try {
 
     // Step 1 and Step 2 updated wording
     assert.equal(
-      (
-        await page.locator("#setup li").first().locator("h3").textContent()
-      ).trim(),
+      (await page.locator("#setup li").first().locator("h3").textContent()).trim(),
       "Describe what you want to build",
     );
     assert.equal(
-      (
-        await page.locator("#setup li").first().locator("p").textContent()
-      ).trim(),
+      (await page.locator("#setup li").first().locator("p").textContent()).trim(),
       "Tell your coding agent what your app should do. For example, ‘Build me a workout log that tracks my sets and reps.’",
     );
     assert.equal(
-      (
-        await page.locator("#setup li").nth(1).locator("p").textContent()
-      ).trim(),
+      (await page.locator("#setup li").nth(1).locator("p").textContent()).trim(),
       "Once your agent has built the app, paste this into the same conversation.",
     );
 
@@ -185,6 +162,7 @@ try {
       /createPorthDrizzle|drizzle-kit|adb install/,
     );
     assert.equal(await page.locator('a[href*="skills/"]').count(), 0);
+    assert.equal(await page.locator('a[href="/skills"]').count(), 0);
 
     // Metadata description check
     assert.doesNotMatch(
@@ -215,15 +193,12 @@ try {
     }
 
     // Internal hash navigation on homepage
-    for (const anchor of ["#examples", "#how", "#setup"]) {
+    for (const anchor of ["#how", "#setup"]) {
       await page
         .locator(`header a[href="${anchor}"], .hero a[href="${anchor}"]`)
         .first()
         .click();
-      assert(
-        page.url().endsWith(anchor),
-        `Expected ${anchor}, got ${page.url()}`,
-      );
+      assert(page.url().endsWith(anchor), `Expected ${anchor}, got ${page.url()}`);
     }
 
     // Copy buttons (setup prompt + terminal commands)
@@ -373,54 +348,12 @@ try {
     assert(page.url().endsWith("#signing"));
   }
 
-  const original = readFileSync(
-    "node_modules/porth-core/skills/porth/SKILL.md",
-    "utf8",
-  );
-  await page.locator('header a[href="/skills"]').click();
-  await page.waitForURL("**/skills");
-  for (const width of widths) {
-    await page.setViewportSize({ width, height: 900 });
-    assert.equal(await page.locator(".skills article").count(), 4);
-    assert(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    );
-    await page.locator(".skill-actions summary").click();
-    assert.equal(
-      await page.locator(".skill-actions pre").textContent(),
-      original,
-    );
-    assert(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    );
-    await page.locator(".skill-actions summary").click();
-    await page.getByRole("button", { name: "Copy SKILL.md" }).click();
-    assert.equal(
-      await page.evaluate(() => navigator.clipboard.readText()),
-      original,
-    );
-  }
-  pageIds["/skills"] = await page
-    .locator("[id]")
-    .evaluateAll((nodes) => nodes.map((n) => n.id));
-  pageLinks["/skills"] = await page
-    .locator("a[href]")
-    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));
-  for (const href of pageLinks["/skills"]) assert(!href.endsWith(".md"), href);
-
   // Verify every internal anchor resolves to a real id
   for (const [route, hrefs] of Object.entries(pageLinks)) {
     for (const href of hrefs) {
       if (href.startsWith("#")) {
         const id = href.slice(1);
-        assert(
-          pageIds[route].includes(id),
-          `Broken anchor ${href} on ${route}`,
-        );
+        assert(pageIds[route].includes(id), `Broken anchor ${href} on ${route}`);
       } else if (href.startsWith("/#")) {
         const id = href.slice(2);
         assert(pageIds["/"].includes(id), `Broken anchor ${href} on ${route}`);

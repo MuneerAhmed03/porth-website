@@ -49,12 +49,10 @@ export function CopyPromptButton({
   value,
   label,
   example,
-  text = "Copy prompt",
 }: {
   value: string;
   label: string;
-  example?: string;
-  text?: string;
+  example: string;
 }) {
   const { status, copy } = useCopy(value);
   return (
@@ -67,7 +65,7 @@ export function CopyPromptButton({
     >
       {status === "Copied" ? <Check /> : <Copy />}
       <span className="copy-text" role="status">
-        {status || text}
+        {status || "Copy prompt"}
       </span>
     </button>
   );

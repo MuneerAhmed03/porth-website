@@ -230,8 +230,8 @@ h3 {
 .mock-frame {
   padding: 20px 20px 16px;
   background:
-    linear-gradient(to right, rgba(18, 63, 197, 0.06) 1px, transparent 1px) 0
-      0 / 16px 16px,
+    linear-gradient(to right, rgba(18, 63, 197, 0.06) 1px, transparent 1px) 0 0 /
+      16px 16px,
     linear-gradient(to bottom, rgba(18, 63, 197, 0.06) 1px, transparent 1px) 0
       0 / 16px 16px,
     #e5ecff;
@@ -412,9 +412,7 @@ h3 {
   border: 1px solid #123fc5;
   border-radius: 6px;
   background: white;
-  font:
-    560 14px Inter,
-    sans-serif;
+  font: 560 14px Inter, sans-serif;
   gap: 8px;
   min-height: 44px;
   justify-content: center;
@@ -816,139 +814,5 @@ button {
   }
   .faq-list summary svg {
     transition: none;
-  }
-}
-
-/* Skill reader */
-.skills {
-  overflow-wrap: anywhere;
-}
-.skill-actions,
-.skill-install {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 22px;
-}
-.skill-actions {
-  margin-top: 24px;
-}
-.skill-actions button {
-  margin: 0;
-  background: #123fc5;
-  color: white;
-}
-.skill-actions button:hover {
-  background: #082e9e;
-}
-.skill-actions summary {
-  cursor: pointer;
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  font-weight: 560;
-}
-.skill-actions details[open] {
-  width: 100%;
-}
-.skill-actions details[open] summary::after {
-  content: "−";
-}
-.skill-layout {
-  display: grid;
-  grid-template-columns: 24% minmax(0, 780px);
-  gap: 5%;
-  border-top: 1px solid var(--rule);
-  padding: 40px 0 72px;
-}
-.skill-index {
-  position: sticky;
-  top: 28px;
-  display: grid;
-  gap: 14px;
-  font-weight: 530;
-}
-.skill-index strong {
-  color: var(--ink-soft);
-  font-size: 12px;
-}
-.skill-index strong:not(:first-child) {
-  margin-top: 20px;
-}
-.skill-install h3 {
-  width: 100%;
-}
-.skill-install .cmd {
-  font-size: 14px;
-  border-radius: 6px;
-}
-.skill-install a {
-  font-size: 14px;
-}
-.skill-content article {
-  border-top: 1px solid var(--rule);
-  margin-top: 38px;
-  padding-top: 38px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-.skill-content :is(h2, h3, h4) {
-  color: #123fc5;
-  scroll-margin-top: 28px;
-}
-.skill-content h2 {
-  font-size: clamp(28px, 3vw, 40px);
-  white-space: normal;
-}
-.skill-content article h3 {
-  margin-top: 32px;
-  font-size: clamp(21px, 2vw, 26px);
-}
-.skill-content article p {
-  margin: 14px 0;
-}
-.skill-content article a {
-  display: inline;
-  color: #123fc5;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.skills pre {
-  overflow: auto;
-  padding: 18px;
-  background: white;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  font: 14px/1.65 var(--mono);
-  color: #19367a;
-}
-.skill-actions pre {
-  max-height: 50vh;
-  white-space: pre-wrap;
-}
-.skill-content :not(pre) > code {
-  background: #dfe9ff;
-  font-size: 0.91em;
-  padding: 1px 4px;
-  border-radius: 4px;
-}
-@media (max-width: 900px) {
-  .skill-layout {
-    display: block;
-    padding: 24px 0 48px;
-  }
-  .skill-index {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    margin-bottom: 32px;
-    font-size: 14px;
-  }
-  .skill-index strong {
-    width: 100%;
-  }
-  .skill-index strong:not(:first-child) {
-    margin-top: 10px;
   }
 }
