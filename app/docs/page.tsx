@@ -43,40 +43,18 @@ export default function DocsPage() {
           <div>
             <span className="label">Setup</span>
             <h2>Prerequisites</h2>
-            <p>Everything needed on your computer before your first build.</p>
+            <p>
+              Install Node.js and start Docker. Porth handles the Android build
+              environment for you.
+            </p>
           </div>
           <div>
-            <h3>Node.js</h3>
+            <h3>Check your setup</h3>
             <p>
-              The CLI requires Node.js 18 or later. Node.js 22.12+ is
-              recommended for new Vite projects and the agent skill workflow.
-            </p>
-            <h3>Docker</h3>
-            <p>
-              Docker must be installed and running for <code>npx porth build</code>{" "}
-              and <code>npx porth dev-build</code>. The builder container
-              supplies the Android SDK and JDK—you don’t need Android Studio or
-              local Gradle.
-            </p>
-            <p>
-              On Apple Silicon, Docker Desktop and OrbStack run{" "}
-              <code>linux/amd64</code> containers automatically. With colima,
-              enable x86_64 emulation:
-            </p>
-            <Command value="colima start --arch x86_64 --vz-rosetta" />
-            <h3>Diagnose your setup</h3>
-            <p>
-              Run <code>doctor</code> to check Node, Docker, and{" "}
-              <code>amd64</code> container support.
+              If a build fails, run <code>doctor</code> to check your
+              environment.
             </p>
             <Command value="npx porth doctor" />
-            <h3>Starting from a chat</h3>
-            <p>
-              Export or download your source files into a local folder first.
-              Chat share links won’t work, and chat preview data doesn’t
-              transfer automatically. If the export isn’t a Vite project yet,
-              your coding agent can adapt it before building.
-            </p>
           </div>
         </section>
 
@@ -110,8 +88,8 @@ export default function DocsPage() {
             <p>
               Porth builds your web app, pulls the public builder image from
               GitHub Container Registry, and signs the APK. The first build can
-              take several minutes—15+ under emulation. Subsequent builds reuse
-              the shared <code>porth-build-cache-v1</code> Docker volume.
+              take several minutes. Subsequent builds reuse the shared{" "}
+              <code>porth-build-cache-v1</code> Docker volume.
             </p>
             <Command value="npx porth build" />
             <p>

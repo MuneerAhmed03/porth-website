@@ -40,24 +40,8 @@ const examples = [
 
 const faqs = [
   {
-    q: "How much does Porth cost?",
-    a: "Porth is free to use. The porth-core and porth-cli npm packages and the Docker builder image are all free. Your coding agent may have its own subscription or usage costs.",
-  },
-  {
-    q: "Is Porth open source?",
-    a: "The source code is publicly viewable on GitHub, though the repositories and npm packages do not declare a software license yet, so we don’t call it open source.",
-  },
-  {
-    q: "Does it work with Claude and Codex?",
-    a: "Yes. It works with Claude Code, Codex, and any AI coding agent that can read files and run terminal commands. The skill installer detects Claude Code and Codex automatically.",
-  },
-  {
     q: "Do I need coding experience?",
     a: "No Android or mobile coding experience is needed. You just need Node.js, Docker, and comfort opening a folder in your coding agent.",
-  },
-  {
-    q: "Can I use a chat share link instead of project files?",
-    a: "No. Export or download your source files into a local folder first. Existing data inside a chat preview does not transfer automatically to the app.",
   },
   {
     q: "Do I need to host my app anywhere?",
@@ -206,7 +190,7 @@ export default function Home() {
             src="/blueprint.svg"
             width="355"
             height="374"
-            alt="A reading log made in chat, shown in a desktop preview and as an Android app with the same weekly chart."
+            alt="A reading log shown in a desktop preview and as an Android app with the same weekly chart."
           />
         </section>
 
@@ -276,8 +260,8 @@ export default function Home() {
           </p>
           <div className="prereqs">
             <div>
-              <strong>Before you start:</strong> Node.js 18+ (22.12+
-              recommended) and Docker running on your computer.
+              <strong>Before you start:</strong> Install Node.js and start
+              Docker. Porth handles the Android build environment for you.
             </div>
             <a href="/docs#prerequisites">
               Setup guide <ArrowRight />
@@ -292,10 +276,7 @@ export default function Home() {
                 <h3>
                   <FolderOpen /> Open your project
                 </h3>
-                <p>
-                  Built it in chat? Export the source files into a folder first,
-                  then open it in your coding agent.
-                </p>
+                <p>Open your project folder in your coding agent.</p>
               </div>
             </li>
             <li>
@@ -307,8 +288,8 @@ export default function Home() {
                   <Sparkles /> Paste this prompt
                 </h3>
                 <p>
-                  If your export isn’t a Vite project yet, your agent will set
-                  one up before building.
+                  If your project isn’t set up with Vite yet, your agent will
+                  handle that before building.
                 </p>
                 <Command prompt label="Copy setup prompt" value={setupPrompt} />
               </div>

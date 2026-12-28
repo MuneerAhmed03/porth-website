@@ -5,6 +5,18 @@ import sharp from "sharp";
 const baseUrl = (process.argv[2] || "http://localhost:4287").replace(/\/$/, "");
 const setupPrompt =
   "Turn this project into an Android app using Porth. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.";
+const prereqCopy =
+  "Install Node.js and start Docker. Porth handles the Android build environment for you.";
+const forbiddenCopy =
+  /export|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
+const expectedFaqs = [
+  "Do I need coding experience?",
+  "Do I need to host my app anywhere?",
+  "How do I update my app later?",
+  "Does Porth send my app data anywhere?",
+  "Are there offline limits?",
+  "What about iOS?",
+];
 const screenshotDir = process.env.SCREENSHOT_DIR || "/tmp";
 const widths = [1440, 1024, 768, 741, 390, 320];
 
@@ -20,12 +32,27 @@ try {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
   });
 
+  // Collect all anchors and ids across both routes to check for broken anchors
+  const pageIds = {};
+  const pageLinks = {};
+
   // Homepage checks across desktop, tablet, and mobile viewports
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.locator(".diagram").evaluate((image) => image.decode());
+
+    if (width === 1440) {
+      pageIds["/"] = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("[id]")).map((el) => el.id),
+      );
+      pageLinks["/"] = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("a[href]")).map((a) =>
+          a.getAttribute("href"),
+        ),
+      );
+    }
 
     // Header order
     const navLabels = (
@@ -45,25 +72,28 @@ try {
     ).map((t) => t.trim());
     assert.deepEqual(footerLabels, ["Docs", "GitHub", "npm"]);
 
-    // Hero copy and buttons
+    // Hero copy, alt text, and buttons
     assert.match(
       await page.locator("h1").textContent(),
       /From your chat\s*to your home screen\./,
     );
-    assert.match(
-      await page.locator(".hero p").textContent(),
-      /Claude, Codex/,
+    assert.match(await page.locator(".hero p").textContent(), /Claude, Codex/);
+    assert.doesNotMatch(
+      await page.locator(".diagram").getAttribute("alt"),
+      /made in chat|export/i,
     );
     assert.equal(
       await page.locator(".hero .start").getAttribute("href"),
       "#setup",
     );
     assert.equal(
-      await page.locator('.hero a:has-text("See how it works")').getAttribute("href"),
+      await page
+        .locator('.hero a:has-text("See how it works")')
+        .getAttribute("href"),
       "#how",
     );
 
-    // Benefits copy check (no reading journal specifics in benefits section)
+    // Benefits copy check
     const benefitsText = await page.locator(".features").innerText();
     assert.match(benefitsText, /Works offline/);
     assert.match(benefitsText, /Stored on your device/);
@@ -74,19 +104,29 @@ try {
     assert.equal(await page.locator(".example-card").count(), 3);
     assert.equal(await page.locator(".copy-prompt").count(), 3);
 
-    // Prerequisites appear before the setup prompt in DOM order
+    // Exact prerequisite wording appears before the setup prompt
+    assert.match(await page.locator(".prereqs").innerText(), new RegExp(prereqCopy.replace(".", "\\.")));
     const prereqsBeforePrompt = await page.evaluate(() => {
       const prereqs = document.querySelector(".prereqs");
       const prompt = document.querySelector(".prompt");
       return Boolean(
         prereqs &&
           prompt &&
-          (prereqs.compareDocumentPosition(prompt) &
-            Node.DOCUMENT_POSITION_FOLLOWING),
+          prereqs.compareDocumentPosition(prompt) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
       );
     });
     assert(prereqsBeforePrompt, "Prerequisites must appear before setup prompt");
-    assert.equal(await page.locator(".prereqs a").getAttribute("href"), "/docs#prerequisites");
+    assert.equal(
+      await page.locator(".prereqs a").getAttribute("href"),
+      "/docs#prerequisites",
+    );
+
+    // Step 1 assumes visitor already has project folder
+    assert.equal(
+      (await page.locator("#setup li").first().locator("p").textContent()).trim(),
+      "Open your project folder in your coding agent.",
+    );
 
     // Exact main prompt
     assert.equal(await page.locator(".prompt code").textContent(), setupPrompt);
@@ -101,16 +141,26 @@ try {
     ]);
     assert.match(await page.locator("#terminal").innerText(), /dist\/app\.apk/);
 
-    // No stale commands or Drizzle guide leaked onto homepage
+    // No removed/stale text or Drizzle guide on homepage
+    const homeBodyText = await page.evaluate(() => document.body.innerText);
+    assert.doesNotMatch(homeBodyText, forbiddenCopy);
     assert.doesNotMatch(
       await page.locator("main").innerText(),
-      /@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|Get the skill|createPorthDrizzle|drizzle-kit|adb install/,
+      /createPorthDrizzle|drizzle-kit|adb install/,
     );
     assert.equal(await page.locator('a[href*="skills/"]').count(), 0);
 
-    // FAQ accordion check
-    const faqCount = await page.locator("#faq details").count();
-    assert.equal(faqCount, 10);
+    // Metadata description check
+    assert.doesNotMatch(
+      await page.locator('meta[name="description"]').getAttribute("content"),
+      forbiddenCopy,
+    );
+
+    // Remaining 6 FAQ items exact match
+    const faqQuestions = (
+      await page.locator("#faq details summary span").allTextContents()
+    ).map((t) => t.trim());
+    assert.deepEqual(faqQuestions, expectedFaqs);
 
     // Zero horizontal overflow
     const overflow = await page.evaluate(() => ({
@@ -130,7 +180,10 @@ try {
 
     // Internal hash navigation on homepage
     for (const anchor of ["#examples", "#how", "#setup"]) {
-      await page.locator(`header a[href="${anchor}"], .hero a[href="${anchor}"]`).first().click();
+      await page
+        .locator(`header a[href="${anchor}"], .hero a[href="${anchor}"]`)
+        .first()
+        .click();
       assert(page.url().endsWith(anchor), `Expected ${anchor}, got ${page.url()}`);
     }
 
@@ -141,7 +194,10 @@ try {
         await page.evaluate(() => navigator.clipboard.readText()),
         await cmd.locator("code").textContent(),
       );
-      assert.equal(await cmd.locator('span[role="status"]').textContent(), "Copied");
+      assert.equal(
+        await cmd.locator('span[role="status"]').textContent(),
+        "Copied",
+      );
     }
 
     // Example Copy prompt buttons
@@ -151,28 +207,22 @@ try {
       const copied = await page.evaluate(() => navigator.clipboard.readText());
       assert.match(copied, /npm install porth-core && npx porth skill install/);
       assert.match(copied, /read the installed skill/);
+      assert.doesNotMatch(copied, forbiddenCopy);
       assert.equal(await btn.locator(".copy-text").textContent(), "Copied");
     }
 
-    // Toggle first and second FAQ items to verify accordion works
-    for (let i = 0; i < faqCount; i++) {
+    // Toggle all 6 FAQ items open and closed and check answers for stale text
+    for (let i = 0; i < expectedFaqs.length; i++) {
       const item = page.locator("#faq details").nth(i);
       assert.equal(await item.getAttribute("open"), null);
       await item.locator("summary").click();
       assert.notEqual(await item.getAttribute("open"), null);
-      assert((await item.locator("p").innerText()).trim().length > 20);
+      const answer = (await item.locator("p").innerText()).trim();
+      assert(answer.length > 20);
+      assert.doesNotMatch(answer, forbiddenCopy);
       await item.locator("summary").click();
       assert.equal(await item.getAttribute("open"), null);
     }
-
-    // Confirm license wording does not misclaim open source
-    const licenseFaq = page.locator("#faq details").nth(1);
-    await licenseFaq.locator("summary").click();
-    assert.match(
-      await licenseFaq.locator("p").innerText(),
-      /do not declare a software license yet, so we don’t call it open source/i,
-    );
-    await licenseFaq.locator("summary").click();
   }
 
   // Dedicated /docs page checks
@@ -181,7 +231,35 @@ try {
     await page.goto(baseUrl + "/docs", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
 
+    if (width === 1440) {
+      pageIds["/docs"] = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("[id]")).map((el) => el.id),
+      );
+      pageLinks["/docs"] = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("a[href]")).map((a) =>
+          a.getAttribute("href"),
+        ),
+      );
+    }
+
     assert.match(await page.locator("h1").textContent(), /Build with Porth/);
+    assert.match(
+      await page.locator("#prerequisites").innerText(),
+      new RegExp(prereqCopy.replace(".", "\\.")),
+    );
+    assert.doesNotMatch(
+      await page.locator("#prerequisites").innerText(),
+      /Node\.js and Docker|Android SDK|JDK/i,
+    );
+    assert.doesNotMatch(
+      await page.evaluate(() => document.body.innerText),
+      forbiddenCopy,
+    );
+    assert.doesNotMatch(
+      await page.locator('meta[name="description"]').getAttribute("content"),
+      forbiddenCopy,
+    );
+
     for (const sectionId of [
       "#prerequisites",
       "#build",
@@ -195,7 +273,6 @@ try {
 
     const docsCommands = await page.locator(".cmd code").allTextContents();
     for (const command of [
-      "colima start --arch x86_64 --vz-rosetta",
       "npx porth doctor",
       "npm install porth-core",
       "npx porth build",
@@ -211,8 +288,12 @@ try {
       "npm install -D drizzle-kit",
       "npx porth drizzle bundle",
     ]) {
-      assert(docsCommands.includes(command), `Missing command on /docs: ${command}`);
+      assert(
+        docsCommands.includes(command),
+        `Missing command on /docs: ${command}`,
+      );
     }
+    assert(!docsCommands.some((c) => /colima|rosetta|x86_64|amd64/i.test(c)));
 
     assert.deepEqual(
       (await page.locator("#storage pre code").allTextContents()).map((s) =>
@@ -253,21 +334,39 @@ try {
     assert(page.url().endsWith("#signing"));
   }
 
-  // Cross-page navigation: / -> /docs -> /#setup
+  // Verify every internal anchor resolves to a real id
+  for (const [route, hrefs] of Object.entries(pageLinks)) {
+    for (const href of hrefs) {
+      if (href.startsWith("#")) {
+        const id = href.slice(1);
+        assert(pageIds[route].includes(id), `Broken anchor ${href} on ${route}`);
+      } else if (href.startsWith("/#")) {
+        const id = href.slice(2);
+        assert(pageIds["/"].includes(id), `Broken anchor ${href} on ${route}`);
+      } else if (href.startsWith("/docs#")) {
+        const id = href.slice(6);
+        assert(
+          pageIds["/docs"].includes(id),
+          `Broken anchor ${href} on ${route}`,
+        );
+      }
+    }
+  }
+
+  // Cross-page navigation: / -> /docs#prerequisites -> /#setup
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
-  await page.locator('header nav a[href="/docs"]').click();
-  await page.waitForURL("**/docs");
+  await page.locator(".prereqs a").click();
+  await page.waitForURL("**/docs#prerequisites");
   await page.locator('header nav a[href="/#setup"]').click();
   await page.waitForURL("**/#setup");
 
-  // Also check homepage word count stays tight
   const homeWords = await page.evaluate(() => {
     const main = document.querySelector("main");
     return main ? main.innerText.trim().split(/\s+/).length : 0;
   });
   console.log(`Homepage visible word count (FAQ collapsed): ${homeWords}`);
-  console.log("Layouts, navigation, FAQ, docs and copy buttons passed");
+  console.log("Layouts, anchors, FAQ (6), docs and copy buttons passed");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
