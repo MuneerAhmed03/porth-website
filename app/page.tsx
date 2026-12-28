@@ -172,9 +172,8 @@ export default function Home() {
               <br /> to your <span>home screen.</span>
             </h1>
             <p>
-              Porth turns what you’ve built with Claude, Codex, or your
-              favourite AI coding agent into an Android app. Apps can work
-              offline and save your data right on your phone.
+              Take your agent’s artifacts beyond the chat window. Install them
+              on Android. Use them offline. Keep your data on your device.
             </p>
             <div className="actions">
               <a className="primary start" href="#setup">
@@ -225,7 +224,6 @@ export default function Home() {
         </section>
 
         <section id="examples" className="band">
-          <span className="label">Examples</span>
           <h2>Made for an audience of one.</h2>
           <p className="section-lead">
             Illustrative previews of personal apps you can build and keep on
@@ -252,7 +250,6 @@ export default function Home() {
         </section>
 
         <section id="how" className="band">
-          <span className="label">How it works</span>
           <h2>Let your agent do the work.</h2>
           <div className="prereqs">
             <div>
@@ -312,7 +309,6 @@ export default function Home() {
 
         <section id="terminal" className="guide">
           <div>
-            <span className="label">For developers</span>
             <h2>Prefer the terminal?</h2>
             <p>
               From a Vite project with Docker running. The signed APK writes to{" "}
@@ -334,7 +330,6 @@ export default function Home() {
         </section>
 
         <section id="faq" className="band">
-          <span className="label">FAQ</span>
           <h2>Questions, answered.</h2>
           <div className="faq-list">
             {faqs.map((item) => (

@@ -77,7 +77,11 @@ try {
       await page.locator("h1").textContent(),
       /From your chat\s*to your home screen\./,
     );
-    assert.match(await page.locator(".hero p").textContent(), /Claude, Codex/);
+    assert.equal(
+      (await page.locator(".hero p").textContent()).trim(),
+      "Take your agent’s artifacts beyond the chat window. Install them on Android. Use them offline. Keep your data on your device.",
+    );
+    assert.equal(await page.locator(".label").count(), 0);
     assert.doesNotMatch(
       await page.locator(".diagram").getAttribute("alt"),
       /made in chat|export/i,

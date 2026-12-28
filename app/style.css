@@ -149,7 +149,7 @@ h2 {
   font-size: clamp(30px, 3.8vw, 50px);
   letter-spacing: -0.06em;
   line-height: 1.1;
-  margin-top: 0.4em;
+  margin-top: 0;
   text-wrap: balance;
 }
 h3 {
