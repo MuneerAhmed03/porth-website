@@ -2,6 +2,9 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowDown,
+  CodeXml,
+  Database,
+  MessagesSquare,
   MessageSquare,
   Sparkles,
   Smartphone,
@@ -197,6 +200,7 @@ export default function Home() {
           </p>
           <div className="features">
             <article>
+              <CodeXml aria-hidden="true" />
               <h3>Build with what you know</h3>
               <p>
                 Write React, use your favourite libraries, or let your coding
@@ -204,6 +208,7 @@ export default function Home() {
               </p>
             </article>
             <article>
+              <Database aria-hidden="true" />
               <h3>Your data, your possibilities</h3>
               <p>
                 Your data lives on your phone, in a database you control. Build
@@ -211,6 +216,7 @@ export default function Home() {
               </p>
             </article>
             <article>
+              <MessagesSquare aria-hidden="true" />
               <h3>Always yours to change</h3>
               <p>
                 Change a screen, add a feature, or rethink the entire experience.

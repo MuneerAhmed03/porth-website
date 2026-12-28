@@ -99,7 +99,7 @@ try {
 
     // Benefits copy check
     const benefitsText = await page.locator(".features").innerText();
-    assert.equal(await page.locator(".features svg").count(), 0);
+    assert.equal(await page.locator('.features article:has(> svg[aria-hidden="true"])').count(), 3);
     assert.equal(await page.locator(".section-lead:has(+ .features)").innerText(), "Your data. Your structure. Your integrations.");
     assert.match(benefitsText, /Build with what you know/);
     assert.match(benefitsText, /Your data, your possibilities/);
