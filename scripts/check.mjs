@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import sharp from "sharp";
 
 const baseUrl = (process.argv[2] || "http://localhost:4287").replace(/\/$/, "");
+const skillUrl = "https://porth.nrdy.cc/skill";
 const setupPrompt =
   "Turn this project into an Android app using Porth. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.";
 const prereqCopy =
@@ -65,11 +66,25 @@ try {
       "Get started",
     ]);
 
-    // Footer order
+    // Footer order and links
     const footerLabels = (
       await page.locator("footer .footer-links a").allTextContents()
     ).map((t) => t.trim());
-    assert.deepEqual(footerLabels, ["Docs", "GitHub", "npm"]);
+    assert.deepEqual(footerLabels, [
+      "Docs",
+      "GitHub",
+      "Skill",
+      "MIT License",
+      "npm",
+    ]);
+    assert.equal(
+      await page.locator('footer .footer-links a:has-text("Skill")').getAttribute("href"),
+      skillUrl,
+    );
+    assert.equal(
+      await page.locator('footer .footer-links a:has-text("MIT License")').getAttribute("href"),
+      "/license.txt",
+    );
 
     // Hero copy, alt text, and buttons
     assert.match(
@@ -145,9 +160,31 @@ try {
       "Tell your coding agent what your app should do. For example, ‘Build me a workout log that tracks my sets and reps.’",
     );
     assert.equal(
-      (await page.locator("#setup li").nth(1).locator("p").textContent()).trim(),
+      (await page.locator("#setup li").nth(1).locator("p").first().textContent()).trim(),
       "Once your agent has built the app, paste this into the same conversation.",
     );
+
+    // Subtle standalone SKILL line directly beneath the Step 2 prompt
+    const stepAlt = page.locator("#setup li").nth(1).locator(".step-alt");
+    assert.equal(await stepAlt.count(), 1);
+    assert.equal(
+      (await stepAlt.textContent()).replace(/\s+/g, " ").trim(),
+      "Or give the SKILL directly to your agent.",
+    );
+    assert.equal(await stepAlt.locator("a").count(), 1);
+    assert.equal(await stepAlt.locator("a").textContent(), "SKILL");
+    assert.equal(await stepAlt.locator("a").getAttribute("href"), skillUrl);
+    const promptBeforeAlt = await page.evaluate(() => {
+      const prompt = document.querySelector("#setup li:nth-child(2) .prompt");
+      const alt = document.querySelector("#setup li:nth-child(2) .step-alt");
+      return Boolean(
+        prompt &&
+          alt &&
+          prompt.compareDocumentPosition(alt) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+    assert(promptBeforeAlt, "Step 2 SKILL line must appear directly below the prompt");
 
     // Exact main prompt
     assert.equal(await page.locator(".prompt code").textContent(), setupPrompt);
@@ -222,6 +259,19 @@ try {
       );
     }
 
+    // Inline SKILL copy URL button
+    const skillCopyBtn = page.locator("#setup .step-alt .copy-url-inline");
+    assert.equal(await skillCopyBtn.getAttribute("aria-label"), "Copy skill URL");
+    await skillCopyBtn.click();
+    assert.equal(
+      await page.evaluate(() => navigator.clipboard.readText()),
+      skillUrl,
+    );
+    assert.equal(
+      await skillCopyBtn.locator('span[role="status"]').textContent(),
+      "Copied",
+    );
+
     // Example Copy prompt buttons
     for (const exId of ["expense", "workout", "reading"]) {
       const btn = page.locator(`.copy-prompt[data-example="${exId}"]`);
@@ -292,6 +342,48 @@ try {
     ]) {
       assert.equal(await page.locator(sectionId).count(), 1);
     }
+
+    // Footer order and Skill link on /docs
+    assert.deepEqual(
+      (await page.locator("footer .footer-links a").allTextContents()).map((t) =>
+        t.trim(),
+      ),
+      ["Docs", "GitHub", "Skill", "MIT License", "npm"],
+    );
+    assert.equal(
+      await page.locator('footer .footer-links a:has-text("Skill")').getAttribute("href"),
+      skillUrl,
+    );
+
+    // Docs -> Agent skill options direct SKILL.md intro before install commands
+    const skillSection = page.locator("#skill");
+    assert.equal(
+      (await skillSection.locator("h3").first().textContent()).trim(),
+      "Use the skill directly",
+    );
+    assert.equal(
+      (await skillSection.locator("h3").first().locator("+ p").textContent()).replace(/\s+/g, " ").trim(),
+      "Give SKILL.md to your coding agent and describe what you want to build. Your agent will take care of the setup.",
+    );
+    assert.equal(
+      await skillSection.locator('h3:has-text("Use the skill directly") + p a').textContent(),
+      "SKILL.md",
+    );
+    assert.equal(
+      await skillSection.locator('h3:has-text("Use the skill directly") + p a').getAttribute("href"),
+      skillUrl,
+    );
+    const directBeforeInstall = await page.evaluate(() => {
+      const direct = document.querySelector("#skill h3");
+      const cmd = document.querySelector("#skill .cmd");
+      return Boolean(
+        direct &&
+          cmd &&
+          direct.compareDocumentPosition(cmd) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+    assert(directBeforeInstall, "Use the skill directly must appear before install commands");
 
     const docsCommands = await page.locator(".cmd code").allTextContents();
     for (const command of [

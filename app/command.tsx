@@ -70,3 +70,31 @@ export function CopyPromptButton({
     </button>
   );
 }
+
+export function CopySkillUrlButton({
+  value,
+  label = "Copy skill URL",
+}: {
+  value: string;
+  label?: string;
+}) {
+  const { status, copy } = useCopy(value);
+  return (
+    <button
+      type="button"
+      className="copy-url-inline"
+      aria-label={label}
+      title={label}
+      onClick={() => copy()}
+    >
+      {status === "Copied" ? (
+        <Check aria-hidden="true" />
+      ) : (
+        <Copy aria-hidden="true" />
+      )}
+      <span className="copy-status" role="status" aria-live="polite">
+        {status}
+      </span>
+    </button>
+  );
+}

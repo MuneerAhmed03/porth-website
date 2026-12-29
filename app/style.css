@@ -66,7 +66,8 @@ footer {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.5vw, 32px);
+  flex-wrap: wrap;
+  gap: 10px clamp(16px, 2.5vw, 32px);
   font: clamp(13px, 1.1vw, 15px) var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -491,6 +492,68 @@ h3 {
   color: var(--ink-soft);
   line-height: 1.6;
   max-width: 66ch;
+}
+.step-list .step-alt {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #435c9e;
+}
+.step-alt a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.step-alt a:hover {
+  color: #123fc5;
+}
+.copy-url-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  vertical-align: -0.22em;
+  width: 1.45em;
+  height: 1.45em;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  margin: 0 0 0 2px;
+  border-radius: 4px;
+  color: inherit;
+}
+.copy-url-inline::after {
+  content: "";
+  position: absolute;
+  inset: -6px -6px -6px -1px;
+}
+.copy-url-inline:hover {
+  background: #dce6ff;
+  color: #123fc5;
+}
+.copy-url-inline:focus-visible {
+  outline: 2px solid #123fc5;
+  outline-offset: 2px;
+}
+.copy-url-inline svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+.copy-url-inline .copy-status:not(:empty) {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    12px/1.2 Inter,
+    sans-serif;
+  background: #123fc5;
+  color: white;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
 }
 /* Command boxes */
 .cmd {

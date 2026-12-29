@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 export const repo = "https://github.com/MuneerAhmed03/porth";
 export const coreRepo = "https://github.com/MuneerAhmed03/porth-core";
 export const npmUrl = "https://www.npmjs.com/package/porth-core";
+export const skillUrl = "https://porth.nrdy.cc/skill";
 export const setupPrompt =
   "Turn this project into an Android app using Porth. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.";
 
@@ -44,6 +45,9 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         <a href="/docs">Docs</a>
         <a href={repo}>
           GitHub <ArrowUpRight />
+        </a>
+        <a href={skillUrl}>
+          Skill <ArrowUpRight />
         </a>
         <a href="/license.txt">MIT License</a>
         <a href={npmUrl}>
