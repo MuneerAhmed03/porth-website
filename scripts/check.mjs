@@ -148,7 +148,12 @@ try {
     assert.match(benefitsText, /Always yours to change/);
     assert.doesNotMatch(benefitsText, /reading|chapter|book/i);
 
-    // Examples: 3 cards with Copy prompt buttons
+    // Examples: 3 cards with Copy prompt buttons and no subheading copy
+    assert.equal(await page.locator("#examples .section-lead").count(), 0);
+    assert.doesNotMatch(
+      await page.locator("#examples").innerText(),
+      /illustrative previews/i,
+    );
     assert.equal(await page.locator(".example-card").count(), 3);
     assert.equal(await page.locator(".copy-prompt").count(), 3);
 

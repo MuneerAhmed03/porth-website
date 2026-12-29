@@ -228,10 +228,6 @@ export default function Home() {
 
         <section id="examples" className="band">
           <h2>Made for an audience of one.</h2>
-          <p className="section-lead">
-            Illustrative previews of personal apps you can build and keep on
-            your phone.
-          </p>
           <div className="examples-grid">
             {examples.map((ex) => (
               <figure key={ex.id} className="example-card">
