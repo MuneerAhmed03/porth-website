@@ -314,11 +314,7 @@ export default function Home() {
         <section id="terminal" className="guide">
           <div>
             <h2>Prefer the terminal?</h2>
-            <p>
-              Install the npm package in your Vite project, then run the build
-              with Docker running. Your signed APK saves to{" "}
-              <code>dist/app.apk</code>.
-            </p>
+            <p>Install npm packages in your Vite project.</p>
             <p className="link-row">
               <a href="/docs">
                 Docs <ArrowRight />
