@@ -11,8 +11,8 @@ import {
   ChevronDown,
   Check,
 } from "lucide-react";
-import { Command, CopyPromptButton } from "./command";
-import { SiteHeader, SiteFooter, repo, setupPrompt } from "./chrome";
+import { Command, CopyPromptButton, CopySkillUrlButton } from "./command";
+import { SiteHeader, SiteFooter, repo, skillUrl, setupPrompt } from "./chrome";
 
 const examples = [
   {
@@ -291,6 +291,11 @@ export default function Home() {
                   conversation.
                 </p>
                 <Command prompt label="Copy setup prompt" value={setupPrompt} />
+                <p className="step-alt">
+                  Or give the <a href={skillUrl}>SKILL</a>
+                  <CopySkillUrlButton value={skillUrl} /> directly to your
+                  agent.
+                </p>
               </div>
             </li>
             <li>

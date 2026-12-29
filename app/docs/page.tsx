@@ -6,6 +6,7 @@ import {
   repo,
   coreRepo,
   npmUrl,
+  skillUrl,
 } from "../chrome";
 
 export const metadata = {
@@ -110,6 +111,12 @@ export default function DocsPage() {
             </p>
           </div>
           <div>
+            <h3>Use the skill directly</h3>
+            <p>
+              Give <a href={skillUrl}>SKILL.md</a> to your coding agent and
+              describe what you want to build. Your agent will take care of the
+              setup.
+            </p>
             <h3>Install or print</h3>
             <p>
               By default, <code>install</code> detects Claude Code and Codex
