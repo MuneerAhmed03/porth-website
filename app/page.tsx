@@ -12,7 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import { Command, CopyPromptButton } from "./command";
-import { SiteHeader, SiteFooter, repo, setupPrompt } from "./chrome";
+import { SiteHeader, SiteFooter, repo, setupPrompt, setupSteps } from "./chrome";
 
 const examples = [
   {
@@ -20,28 +20,31 @@ const examples = [
     title: "Expense tracker",
     caption: "Log daily spending and watch your monthly budget.",
     prompt:
-      "Build an offline expense tracker as an Android app using Porth. Track daily spending, categories, and a monthly budget saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+      "Build an offline expense tracker as an Android app using Porth. Track daily spending, categories, and a monthly budget saved locally on the device. " +
+      setupSteps,
   },
   {
     id: "workout",
     title: "Workout log",
     caption: "Track sets, reps, and weights between rests.",
     prompt:
-      "Build an offline workout log as an Android app using Porth. Log exercises, sets, reps, and weights with workout history saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+      "Build an offline workout log as an Android app using Porth. Log exercises, sets, reps, and weights with workout history saved locally on the device. " +
+      setupSteps,
   },
   {
     id: "reading",
     title: "Reading journal",
     caption: "Jot down pages and see your weekly pace.",
     prompt:
-      "Build an offline reading journal as an Android app using Porth. Track books, daily pages, and weekly reading progress saved locally on the device. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.",
+      "Build an offline reading journal as an Android app using Porth. Track books, daily pages, and weekly reading progress saved locally on the device. " +
+      setupSteps,
   },
 ];
 
 const faqs = [
   {
     q: "Do I need coding experience?",
-    a: "No Android or mobile coding experience is needed. You just need Node.js, Docker, and comfort opening a folder in your coding agent.",
+    a: "No. Describe what you want in your coding agent and paste the Porth prompt. Your agent will guide you through setup.",
   },
   {
     q: "Do I need to host my app anywhere?",
@@ -256,8 +259,7 @@ export default function Home() {
           <h2 id="how">Let your agent do the work.</h2>
           <div className="prereqs">
             <div>
-              <strong>Before you start:</strong> Install Node.js and start
-              Docker. Porth handles the Android build environment for you.
+              Your agent checks for Node.js, npm and Docker and asks before installing missing tools.
             </div>
             <a href="/docs#prerequisites">
               Setup guide <ArrowRight />

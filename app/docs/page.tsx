@@ -44,8 +44,9 @@ export default function DocsPage() {
             <span className="label">Setup</span>
             <h2>Prerequisites</h2>
             <p>
-              Install Node.js and start Docker. Porth handles the Android build
-              environment for you.
+              Your agent checks for Node.js, npm and Docker and asks before
+              installing missing tools. For manual setup, use Node.js 22.12+
+              with npm and npx, then start Docker.
             </p>
           </div>
           <div>
@@ -110,6 +111,13 @@ export default function DocsPage() {
             </p>
           </div>
           <div>
+            <h3>Use the skill directly</h3>
+            <p>
+              Attach <a href="https://raw.githubusercontent.com/MuneerAhmed03/porth-core/master/skills/porth/SKILL.md">SKILL.md</a> to
+              your coding agent or paste its contents. Describe your app and
+              ask the agent to follow the file. You can start before installing
+              Node.js or Porth.
+            </p>
             <h3>Install or print</h3>
             <p>
               By default, <code>install</code> detects Claude Code and Codex

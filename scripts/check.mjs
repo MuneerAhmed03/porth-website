@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import sharp from "sharp";
 
 const baseUrl = (process.argv[2] || "http://localhost:4287").replace(/\/$/, "");
-const setupPrompt =
-  "Turn this project into an Android app using Porth. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.";
+const setupSteps =
+  "Check Node.js 22.12+, npm, npx and Docker on my system first. Ask before installing or upgrading system tools or starting Docker. Make only approved changes and recheck. Then run npm install porth-core && npx porth skill install, read the installed skill and build my APK.";
+const setupPrompt = "Turn this project into an Android app using Porth. " + setupSteps;
 const prereqCopy =
-  "Install Node.js and start Docker. Porth handles the Android build environment for you.";
+  "Your agent checks for Node.js, npm and Docker and asks before installing missing tools.";
 const forbiddenCopy =
   /export(?!s, and automations\.)|download your source|share link|transfer automatically|starting from a chat|made in chat|apple silicon|amd64|x86_64|colima|rosetta|emulat|how much does porth cost|is porth open source|does it work with claude and codex|software license|the porth skill teaches your coding agent|to skip the shared cache volume|--builder-image|ghcr\.io\/muneerahmed03\/porth-builder|if your project isn’t set up with vite yet|open your project|@npm:|npm install porth(?!-core)|--no-pull|v0\.1\.0|porth-storage-layer-vite|get the skill/i;
 const expectedFaqs = [
@@ -69,7 +70,7 @@ try {
     const footerLabels = (
       await page.locator("footer .footer-links a").allTextContents()
     ).map((t) => t.trim());
-    assert.deepEqual(footerLabels, ["Docs", "GitHub", "npm"]);
+    assert.deepEqual(footerLabels, ["Docs", "GitHub", "MIT License", "npm"]);
 
     // Hero copy, alt text, and buttons
     assert.match(
@@ -228,7 +229,7 @@ try {
       await btn.click();
       const copied = await page.evaluate(() => navigator.clipboard.readText());
       assert.match(copied, /npm install porth-core && npx porth skill install/);
-      assert.match(copied, /read the installed skill/);
+      assert.ok(copied.endsWith(setupSteps));
       assert.doesNotMatch(copied, forbiddenCopy);
       assert.equal(await btn.locator(".copy-text").textContent(), "Copied");
     }
@@ -293,6 +294,7 @@ try {
       assert.equal(await page.locator(sectionId).count(), 1);
     }
 
+    assert.equal(await page.locator('#skill a[href="https://raw.githubusercontent.com/MuneerAhmed03/porth-core/master/skills/porth/SKILL.md"]').count(), 1);
     const docsCommands = await page.locator(".cmd code").allTextContents();
     for (const command of [
       "npx porth doctor",

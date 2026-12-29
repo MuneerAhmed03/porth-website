@@ -3,8 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 export const repo = "https://github.com/MuneerAhmed03/porth";
 export const coreRepo = "https://github.com/MuneerAhmed03/porth-core";
 export const npmUrl = "https://www.npmjs.com/package/porth-core";
-export const setupPrompt =
-  "Turn this project into an Android app using Porth. Run npm install porth-core && npx porth skill install, read the installed skill, and follow its instructions to build my app.";
+export const setupSteps =
+  "Check Node.js 22.12+, npm, npx and Docker on my system first. Ask before installing or upgrading system tools or starting Docker. Make only approved changes and recheck. Then run npm install porth-core && npx porth skill install, read the installed skill and build my APK.";
+export const setupPrompt = "Turn this project into an Android app using Porth. " + setupSteps;
 
 export function Brand({ href = "#top" }: { href?: string }) {
   return (
