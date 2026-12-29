@@ -19,7 +19,7 @@ const expectedFaqs = [
   "What about iOS?",
 ];
 const screenshotDir = process.env.SCREENSHOT_DIR || "/tmp";
-const widths = [1440, 1024, 768, 741, 390, 320];
+const widths = [1440, 1024, 768, 741, 412, 390, 320];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 try {
@@ -64,6 +64,35 @@ try {
       await page.locator("header nav .nav-cta").getAttribute("href"),
       "#how",
     );
+
+    // Header stays on a single vertically centered row with no clipping
+    const headerAlignment = await page.evaluate(() => {
+      const header = document.querySelector("header").getBoundingClientRect();
+      const items = Array.from(
+        document.querySelectorAll("header .brand, header nav a"),
+      ).map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          text: el.textContent.trim(),
+          centerY: r.top + r.height / 2,
+          right: r.right,
+          left: r.left,
+        };
+      });
+      return { headerLeft: header.left, headerRight: header.right, items };
+    });
+    const refCenterY = headerAlignment.items[0].centerY;
+    for (const item of headerAlignment.items) {
+      assert(
+        Math.abs(item.centerY - refCenterY) <= 3,
+        `Header item "${item.text}" misaligned vertically at ${width}px (${item.centerY} vs ${refCenterY})`,
+      );
+      assert(
+        item.left >= headerAlignment.headerLeft - 1 &&
+          item.right <= headerAlignment.headerRight + 1,
+        `Header item "${item.text}" overflows header bounds at ${width}px`,
+      );
+    }
 
     // Footer order and links
     const footerLabels = (
