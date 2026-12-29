@@ -314,10 +314,7 @@ export default function Home() {
         <section id="terminal" className="guide">
           <div>
             <h2>Prefer the terminal?</h2>
-            <p>
-              From a Vite project with Docker running. The signed APK writes to{" "}
-              <code>dist/app.apk</code>.
-            </p>
+            <p>Install npm packages in your Vite project.</p>
             <p className="link-row">
               <a href="/docs">
                 Docs <ArrowRight />

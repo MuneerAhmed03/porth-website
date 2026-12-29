@@ -230,7 +230,10 @@ try {
       "npm install porth-core",
       "npx porth build",
     ]);
-    assert.match(await page.locator("#terminal").innerText(), /dist\/app\.apk/);
+    assert.equal(
+      (await page.locator("#terminal p").first().textContent()).trim(),
+      "Install npm packages in your Vite project.",
+    );
 
     // No removed/stale text or Drizzle guide on homepage
     const homeBodyText = await page.evaluate(() => document.body.innerText);
