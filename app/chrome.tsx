@@ -45,6 +45,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         <a href={repo}>
           GitHub <ArrowUpRight />
         </a>
+        <a href="/license.txt">MIT License</a>
         <a href={npmUrl}>
           npm <ArrowUpRight />
         </a>
