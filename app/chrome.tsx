@@ -22,14 +22,13 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
     <header id="top">
       <Brand href={home ? "#top" : "/"} />
       <nav aria-label="Main navigation">
-        <a href={prefix + "#how"}>How it works</a>
         <a href="/docs" aria-current={home ? undefined : "page"}>
           Docs
         </a>
         <a href={repo}>
           GitHub <ArrowUpRight />
         </a>
-        <a className="nav-cta" href={prefix + "#setup"}>
+        <a className="nav-cta" href={prefix + "#how"}>
           Get started
         </a>
       </nav>

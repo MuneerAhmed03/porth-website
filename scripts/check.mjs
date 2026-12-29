@@ -59,12 +59,11 @@ try {
     const navLabels = (
       await page.locator("header nav a").allTextContents()
     ).map((t) => t.trim());
-    assert.deepEqual(navLabels, [
-      "How it works",
-      "Docs",
-      "GitHub",
-      "Get started",
-    ]);
+    assert.deepEqual(navLabels, ["Docs", "GitHub", "Get started"]);
+    assert.equal(
+      await page.locator("header nav .nav-cta").getAttribute("href"),
+      "#how",
+    );
 
     // Footer order and links
     const footerLabels = (
@@ -467,13 +466,17 @@ try {
     }
   }
 
-  // Cross-page navigation: / -> /docs#prerequisites -> /#setup
+  // Cross-page navigation: / -> /docs#prerequisites -> /#how
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
   await page.locator(".prereqs a").click();
   await page.waitForURL("**/docs#prerequisites");
-  await page.locator('header nav a[href="/#setup"]').click();
-  await page.waitForURL("**/#setup");
+  assert.equal(
+    await page.locator("header nav .nav-cta").getAttribute("href"),
+    "/#how",
+  );
+  await page.locator('header nav a[href="/#how"]').click();
+  await page.waitForURL("**/#how");
 
   const homeWords = await page.evaluate(() => {
     const main = document.querySelector("main");
